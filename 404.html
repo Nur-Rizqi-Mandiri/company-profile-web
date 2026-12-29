@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Basic document metadata and responsive viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title and noindex directive for 404 fallback -->
+    <title>404 - Halaman Tidak Ditemukan | PT. Nur Rizqi Mandiri</title>
+    <meta name="robots" content="noindex, follow">
+    <!-- Brand theme color and favicon -->
+    <meta name="theme-color" content="#2c5f2d">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <!-- Brand fonts matching main site -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Reuse global theme variables -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <style>
+        /* Center 404 card vertically and horizontally */
+        .not-found-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            background: var(--bg-main);
+            color: var(--text-main);
+        }
+        /* Elevated container matching site card aesthetic */
+        .not-found-card {
+            max-width: 520px;
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px var(--card-shadow);
+        }
+        /* Prominent 404 numeric code */
+        .not-found-code {
+            font-family: var(--font-serif);
+            font-size: 5rem;
+            line-height: 1;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        /* Subtitle styling */
+        .not-found-card h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        /* Muted explanatory copy */
+        .not-found-card p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        /* Primary CTA button back to homepage */
+        .not-found-btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            background: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        /* Subtle hover lift */
+        .not-found-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Apply saved light/dark theme immediately -->
+    <script src="assets/js/theme.js"></script>
+    <!-- Main 404 content region with waving brand mascot -->
+    <main class="not-found-wrapper">
+        <div class="not-found-card">
+            <img src="assets/img/mascot/mascot-wave.png" alt="Mascot PT. Nur Rizqi Mandiri"
+                style="width: 140px; height: auto; margin: 0 auto 1rem;">
+            <div class="not-found-code">404</div>
+            <h1>Halaman Tidak Ditemukan</h1>
+            <p>Maaf, halaman yang Anda cari mungkin telah dipindahkan atau tidak tersedia. Silakan kembali ke beranda PT. Nur Rizqi Mandiri.</p>
+            <a href="/" class="not-found-btn">Kembali ke Beranda</a>
+        </div>
+    </main>
+</body>
+
+</html>

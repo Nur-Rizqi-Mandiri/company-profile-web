@@ -108,21 +108,21 @@
     background: var(--primary-dark, #1e4220);
 }
 
-/* Dark Mode Support */
-[data-theme="dark"] .legal-modal-content {
-    background: #1a1a1a;
-    border: 1px solid #333;
+/* Dark Mode Support aligned with body.dark-theme */
+body.dark-theme .legal-modal-content {
+    background: var(--card-bg);
+    border: 1px solid var(--grid-line);
 }
 
-[data-theme="dark"] .legal-header,
-[data-theme="dark"] .legal-footer {
-    border-color: #333;
+body.dark-theme .legal-header,
+body.dark-theme .legal-footer {
+    border-color: var(--grid-line);
 }
 
-[data-theme="dark"] .legal-header h2 {
-    color: #eee;
+body.dark-theme .legal-header h2 {
+    color: var(--text-main);
 }
 
-[data-theme="dark"] .legal-body {
-    color: #ccc;
+body.dark-theme .legal-body {
+    color: var(--text-muted);
 }

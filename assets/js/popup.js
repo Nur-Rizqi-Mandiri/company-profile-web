@@ -36,6 +36,8 @@ window.closeGalleryPopup = function () {
     const popup = document.getElementById('gallery-popup');
     if (popup) {
         popup.classList.remove('show');
+        // Restore page scrolling when gallery preview closes
+        document.body.style.overflow = '';
         setTimeout(() => {
             popup.style.display = 'none';
         }, 400);

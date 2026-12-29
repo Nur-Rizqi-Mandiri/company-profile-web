@@ -1,8 +1,14 @@
 <div class="floating-container">
     <button id="scrollTopBtn" class="floating-btn scroll-top" aria-label="Scroll to Top">
-        <i class="fas fa-arrow-up"></i>
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
-    <a href="#" id="wa-link" class="floating-btn floating-wa" target="_blank" title="Chat via WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <!-- Brand Mascot Concierge wrapper with hover tooltip and WA badge -->
+    <div class="wa-concierge-wrap">
+        <span class="wa-concierge-tip">Konsultasi Menu?</span>
+        <a href="#" id="wa-link" class="floating-btn floating-wa floating-wa-mascot" target="_blank" rel="noopener"
+            aria-label="Chat via WhatsApp" title="Chat via WhatsApp">
+            <img src="assets/img/mascot/mascot-wave.png" alt="Mascot Nur Rizqi Mandiri" class="wa-mascot-img" loading="lazy">
+            <span class="wa-badge-dot" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
+        </a>
+    </div>
 </div>

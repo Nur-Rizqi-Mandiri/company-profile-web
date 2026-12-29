@@ -2,6 +2,8 @@ const translations = {
     id: {
         "nav.home": "Beranda",
         "nav.about": "Tentang Kami",
+        // Vertical nav label for history section
+        "nav.history": "Sejarah",
         "nav.videos": "Video",
         "nav.services": "Layanan",
         "nav.menu": "Menu",
@@ -77,13 +79,30 @@ const translations = {
         "menu.item7.desc": "Variasi dim sum artisan yang dikukus hangat.",
         "menu.item8.title": "Premium Fruit Tart",
         "menu.item8.desc": "Pencuci mulut buah-buahan segar dengan krim vanilla lembut.",
-        "menu.download": "📄 Unduh Katalog Menu 2024",
+        // Clean monochrome catalog label without raw emoji (Indonesian)
+        "menu.download": "Unduh Katalog Menu 2026",
+        "menu.filter.all": "Semua",
+        "menu.filter.nusantara": "Nusantara",
+        "menu.filter.internasional": "Internasional",
+        "menu.filter.dessert": "Dessert",
+
+        // Budget estimator and certificate preview labels (Indonesian)
+        "calc.title": "Kalkulator Estimasi Budget",
+        "calc.subtitle": "Hitung perkiraan biaya katering sesuai jenis acara & jumlah tamu",
+        "calc.event": "Kategori Acara",
+        "calc.package": "Pilih Paket",
+        "calc.pax": "Jumlah Tamu (Pax)",
+        "calc.result.label": "Estimasi Total",
+        "calc.cta": "Konsultasi Estimasi via WhatsApp",
+        "certifications.view": "Lihat Detail Sertifikat",
+        "contact.form.sent": "Mengarahkan ke WhatsApp dengan detail pesanan Anda...",
 
         "packages.title": "Pilihan Paket Favorit",
         "packages.subtitle": "Temukan paket yang sempurna untuk kebutuhan acara Anda",
-        "packages.tab.wedding": "💍 Pernikahan",
-        "packages.tab.corporate": "🤝 Korporat",
-        "packages.tab.social": "🎉 Acara Pribadi",
+        // Clean package tab labels without raw emojis (Indonesian)
+        "packages.tab.wedding": "Pernikahan",
+        "packages.tab.corporate": "Korporat",
+        "packages.tab.social": "Acara Pribadi",
         "packages.btn": "Pilih Paket",
 
         "gallery.title": "Galeri Kreasi",
@@ -193,12 +212,17 @@ const translations = {
         "promo.claim": "Dapatkan Sekarang",
         "promo.later": "Nanti saja, terima kasih",
 
+        // Modal titles for legal documents (Indonesian)
+        "legal.terms.title": "Syarat & Ketentuan",
+        "legal.privacy.title": "Kebijakan Privasi",
         "cookie.text": "Kami menggunakan cookies untuk meningkatkan pengalaman Anda di website ini.",
         "cookie.btn": "Saya Mengerti"
     },
     en: {
         "nav.home": "Home",
         "nav.about": "About Us",
+        // Vertical nav label for history section (English)
+        "nav.history": "History",
         "nav.videos": "Videos",
         "nav.services": "Services",
         "nav.menu": "Menu",
@@ -274,13 +298,30 @@ const translations = {
         "menu.item7.desc": "Variation of warm steamed artisan dim sum.",
         "menu.item8.title": "Premium Fruit Tart",
         "menu.item8.desc": "Fresh fruit dessert with soft vanilla cream.",
-        "menu.download": "📄 Download Menu Catalog 2024",
+        // Clean monochrome catalog label without raw emoji (English)
+        "menu.download": "Download Menu Catalog 2026",
+        "menu.filter.all": "All",
+        "menu.filter.nusantara": "Indonesian",
+        "menu.filter.internasional": "International",
+        "menu.filter.dessert": "Dessert",
+
+        // Budget estimator and certificate preview labels (English)
+        "calc.title": "Budget Estimator",
+        "calc.subtitle": "Calculate estimated catering cost by event type & guest count",
+        "calc.event": "Event Category",
+        "calc.package": "Select Package",
+        "calc.pax": "Guest Count (Pax)",
+        "calc.result.label": "Estimated Total",
+        "calc.cta": "Consult Estimate via WhatsApp",
+        "certifications.view": "View Certificate Details",
+        "contact.form.sent": "Redirecting to WhatsApp with your inquiry details...",
 
         "packages.title": "Favorite Package Options",
         "packages.subtitle": "Find the perfect package for your event needs",
-        "packages.tab.wedding": "💍 Wedding",
-        "packages.tab.corporate": "🤝 Corporate",
-        "packages.tab.social": "🎉 Private Events",
+        // Clean package tab labels without raw emojis (English)
+        "packages.tab.wedding": "Wedding",
+        "packages.tab.corporate": "Corporate",
+        "packages.tab.social": "Private Events",
         "packages.btn": "Choose Package",
 
         "gallery.title": "Creation Gallery",
@@ -387,6 +428,9 @@ const translations = {
         "promo.claim": "Get It Now",
         "promo.later": "Maybe later, thanks",
 
+        // Modal titles for legal documents (English)
+        "legal.terms.title": "Terms & Conditions",
+        "legal.privacy.title": "Privacy Policy",
         "cookie.text": "We use cookies to ensure you get the best experience on our website.",
         "cookie.btn": "I Understand"
     }

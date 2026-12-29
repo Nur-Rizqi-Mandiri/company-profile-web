@@ -38,15 +38,73 @@
     transform: scale(0.95);
 }
 
-/* WhatsApp Button */
+/* WhatsApp Concierge Mascot Button */
+.wa-concierge-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Subtle speech bubble tooltip on hover */
+.wa-concierge-tip {
+    position: absolute;
+    right: 74px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.wa-concierge-wrap:hover .wa-concierge-tip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 .floating-wa {
-    background: #25D366;
-    animation: waPulse 2s infinite;
+    background: var(--card-bg);
+    border: 2px solid var(--accent-color);
+    position: relative;
+    overflow: visible;
+    animation: waPulse 2.4s infinite;
 }
 
 .floating-wa:hover {
-    background: #20bd5a;
+    background: var(--bg-alt);
     animation: none;
+}
+
+/* Circular mascot avatar inside floating WA button */
+.wa-mascot-img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Small green WhatsApp badge at bottom-right of mascot avatar */
+.wa-badge-dot {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #ffffff;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--card-bg);
 }
 
 @keyframes waPulse {

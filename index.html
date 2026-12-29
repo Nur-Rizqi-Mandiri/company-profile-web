@@ -11,6 +11,13 @@
         content="katering, jakarta, jakarta timur, katering kantor, acara nikah, pernikahan, event organizer catering, catering pernikahan jakarta, catering harian, nasi box jakarta, catering prasmanan, catering murah, catering enak, catering halal, pt nur rizqi mandiri">
     <meta name="author" content="PT. Nur Rizqi Mandiri">
     <meta name="robots" content="index, follow">
+    <!-- Canonical URL to prevent www/non-www duplicate indexing -->
+    <link rel="canonical" href="https://www.nurrizqimandiri.com/">
+    <!-- Mobile browser theme color synced with Deep Emerald luxury palette -->
+    <meta name="theme-color" content="#1B4332">
+    <link rel="manifest" href="manifest.json">
+    <!-- Preload local LCP hero image for faster First Paint -->
+    <link rel="preload" as="image" href="assets/img/hero/hero_carousel_1_premium_buffet.png">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
@@ -21,7 +28,8 @@
     <meta property="og:title" content="PT. Nur Rizqi Mandiri | Katering Premium Jakarta">
     <meta property="og:description"
         content="Katering pernikahan, katering kantor, dan nasi box premium di Jakarta. Rasa terbaik, halal, dan layanan profesional.">
-    <meta property="og:image" content="https://www.nurrizqimandiri.com/assets/img/logo_nrm_svg.svg">
+    <!-- Use PNG raster image for broad social media preview compatibility -->
+    <meta property="og:image" content="https://www.nurrizqimandiri.com/assets/img/hero/hero_carousel_1_premium_buffet.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
@@ -29,7 +37,64 @@
     <meta property="twitter:title" content="PT. Nur Rizqi Mandiri | Katering Premium Jakarta">
     <meta property="twitter:description"
         content="Katering pernikahan, katering kantor, dan nasi box premium di Jakarta. Rasa terbaik, halal, dan layanan profesional.">
-    <meta property="twitter:image" content="https://www.nurrizqimandiri.com/assets/img/logo_nrm_svg.svg">
+    <!-- Use PNG raster image for Twitter Card preview compatibility -->
+    <meta property="twitter:image" content="https://www.nurrizqimandiri.com/assets/img/hero/hero_carousel_1_premium_buffet.png">
+
+    <!-- JSON-LD Structured Data for Local SEO (FoodEstablishment + FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "FoodEstablishment",
+          "name": "PT. Nur Rizqi Mandiri",
+          "url": "https://www.nurrizqimandiri.com/",
+          "image": "https://www.nurrizqimandiri.com/assets/img/hero/hero_carousel_1_premium_buffet.png",
+          "telephone": "+62-812-3456-7890",
+          "email": "info@nurrizqimandiri.com",
+          "servesCuisine": ["Indonesian", "International", "Halal Catering"],
+          "priceRange": "$$",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jl. Katering No. 123",
+            "addressLocality": "Jakarta Timur",
+            "addressRegion": "DKI Jakarta",
+            "addressCountry": "ID"
+          },
+          "areaServed": "Jabodetabek"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Apakah bisa melakukan food testing sebelum memesan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Kami menyediakan sesi food testing gratis untuk pemesanan pernikahan di atas 500 pax serta jadwal food testing reguler untuk acara lain."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Berapa minimal pemesanan catering?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Minimal pemesanan prasmanan adalah 50 porsi dan nasi box atau snack box minimal 30 box."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah area layanan mencakup seluruh Jabodetabek?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, kami melayani seluruh area Jakarta, Bogor, Depok, Tangerang, dan Bekasi."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,12 +104,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/css/gallery.css">
-    <link rel="stylesheet" href="assets/css/process.css">
-    <link rel="stylesheet" href="assets/css/moments.css">
+    <!-- Only load CSS not already imported inside style.css -->
     <link rel="stylesheet" href="assets/css/logo.css">
     <link rel="stylesheet" href="assets/css/legal.css">
-    <link rel="stylesheet" href="assets/css/testimonials.css">
     <link rel="stylesheet" href="assets/css/cookie-consent.css">
     <link rel="stylesheet" href="assets/css/menu-carousel.css">
 
@@ -52,63 +114,19 @@
 </head>
 
 <body>
+    <!-- Apply saved theme immediately before sections render to reduce FOUC -->
+    <script src="assets/js/theme.js"></script>
+
+    <!-- Fallback notice if JavaScript is disabled -->
+    <noscript>
+        <div style="padding: 1rem; text-align: center; background: #2c5f2d; color: #fff;">
+            PT. Nur Rizqi Mandiri — Aktifkan JavaScript untuk melihat katalog lengkap, atau hubungi kami di info@nurrizqimandiri.com.
+        </div>
+    </noscript>
 
     <div id="header-container"></div>
 
-    <div class="vertical-nav">
-        <a href="#hero-container" class="nav-dot active" data-section="hero-container">
-            <span class="nav-label" data-i18n="nav.home">Beranda</span>
-        </a>
-        <a href="#features-container" class="nav-dot" data-section="features-container">
-            <span class="nav-label" data-i18n="nav.features">Keunggulan</span>
-        </a>
-        <a href="#stats-container" class="nav-dot" data-section="stats-container">
-            <span class="nav-label" data-i18n="nav.stats">Statistik</span>
-        </a>
-        <a href="#about-container" class="nav-dot" data-section="about-container">
-            <span class="nav-label" data-i18n="nav.about">Tentang Kami</span>
-        </a>
-        <a href="#services-container" class="nav-dot" data-section="services-container">
-            <span class="nav-label" data-i18n="nav.services">Layanan</span>
-        </a>
-        <a href="#menu-container" class="nav-dot" data-section="menu-container">
-            <span class="nav-label" data-i18n="nav.menu">Menu</span>
-        </a>
-        <a href="#packages-container" class="nav-dot" data-section="packages-container">
-            <span class="nav-label" data-i18n="nav.packages">Paket</span>
-        </a>
-        <a href="#process-container" class="nav-dot" data-section="process-container">
-            <span class="nav-label" data-i18n="nav.process">Cara Pesan</span>
-        </a>
-        <a href="#videos-container" class="nav-dot" data-section="videos-container">
-            <span class="nav-label" data-i18n="nav.videos">Video</span>
-        </a>
-        <a href="#gallery-container" class="nav-dot" data-section="gallery-container">
-            <span class="nav-label" data-i18n="nav.gallery">Galeri</span>
-        </a>
-        <a href="#moments-container" class="nav-dot" data-section="moments-container">
-            <span class="nav-label" data-i18n="nav.moments">Momen</span>
-        </a>
-        <a href="#testimonials-container" class="nav-dot" data-section="testimonials-container">
-            <span class="nav-label" data-i18n="nav.testimonials">Testimoni</span>
-        </a>
-        <a href="#trusted-container" class="nav-dot" data-section="trusted-container">
-            <span class="nav-label" data-i18n="nav.trusted">Mitra</span>
-        </a>
-        <a href="#certifications-container" class="nav-dot" data-section="certifications-container">
-            <span class="nav-label" data-i18n="nav.certifications">Sertifikasi</span>
-        </a>
-        <a href="#faq-container" class="nav-dot" data-section="faq-container">
-            <span class="nav-label" data-i18n="nav.faq">FAQ</span>
-        </a>
-        <a href="#cta-container" class="nav-dot" data-section="cta-container">
-            <span class="nav-label" data-i18n="nav.cta">Pesan</span>
-        </a>
-        <a href="#contact-container" class="nav-dot" data-section="contact-container">
-            <span class="nav-label" data-i18n="nav.contact">Kontak</span>
-        </a>
-
-    </div>
+    <!-- Removed 18-dot vertical-nav sidebar for cleaner editorial presentation -->
 
     <div id="hero-container" class="snap-section"></div>
     <div id="features-container" class="snap-section"></div>
@@ -135,12 +153,13 @@
     <div id="popup-gallery-container"></div>
     <div id="legal-modal-container"></div>
     <div id="service-modal-container"></div>
+    <!-- Container for interactive certification preview modal -->
+    <div id="cert-modal-container"></div>
     <div id="cookie-consent-container"></div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-    <script src="assets/js/theme.js"></script>
     <script src="assets/js/config.js"></script>
     <script src="assets/js/translations.js"></script>
     <script src="assets/js/carousel.js"></script>

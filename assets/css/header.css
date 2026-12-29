@@ -1,11 +1,49 @@
 header {
     background: var(--header-bg);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 10px var(--card-shadow);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--grid-line);
     position: fixed;
     width: 100%;
     top: 0;
     z-index: 1000;
+}
+
+/* Subtle top announcement bar replacing intrusive promo modal */
+.announcement-bar {
+    background: var(--primary-color);
+    color: var(--text-light);
+    font-size: 0.82rem;
+    padding: 0.45rem 2.5rem 0.45rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    position: relative;
+    text-align: center;
+}
+
+.announcement-link {
+    color: var(--accent-light);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.announcement-close {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.15rem;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.announcement-close:hover {
+    opacity: 1;
 }
 
 nav {
@@ -59,13 +97,23 @@ nav {
 
 .menu-toggle {
     display: none;
-    font-size: 2rem;
+    font-size: 1.5rem;
     cursor: pointer;
     color: var(--primary-color);
+    /* Reset native button chrome for clean monochrome hamburger icon */
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
+}
+
+.menu-close-item {
+    list-style: none;
 }
 
 .menu-close {
     display: none;
+    background: transparent;
+    border: none;
 }
 
 @media (max-width: 1024px) {

@@ -16,20 +16,28 @@
                     <p id="contact-hours">Sen - Jum: 09:00 - 18:00</p>
                     <p id="contact-hours-sat">Sab: 10:00 - 16:00</p>
                 </div>
+                <!-- Embedded Google Map showing service location -->
+                <div class="contact-map-wrapper">
+                    <iframe id="contact-map-frame" title="Lokasi PT. Nur Rizqi Mandiri" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
             </div>
-            <form class="wow animate__animated animate__fadeInRight">
-                <input type="text" placeholder="Nama Anda" required data-i18n="contact.form.name">
-                <input type="email" placeholder="Email Anda" required data-i18n="contact.form.email">
-                <select>
-                    <option data-i18n="contact.form.type">Jenis Acara</option>
-                    <option data-i18n="contact.form.type.wedding">Pernikahan</option>
-                    <option data-i18n="contact.form.type.corporate">Korporat</option>
-                    <option data-i18n="contact.form.type.private">Pesta Pribadi</option>
+            <!-- Contact form integrated with WhatsApp redirect and inline feedback -->
+            <form id="contact-form" class="wow animate__animated animate__fadeInRight">
+                <input type="text" id="contact-name" name="name" placeholder="Nama Anda" required data-i18n="contact.form.name">
+                <input type="email" id="contact-email" name="email" placeholder="Email Anda" required data-i18n="contact.form.email">
+                <select id="contact-type" name="type" aria-label="Jenis Acara">
+                    <option value="" data-i18n="contact.form.type">Jenis Acara</option>
+                    <option value="wedding" data-i18n="contact.form.type.wedding">Pernikahan</option>
+                    <option value="corporate" data-i18n="contact.form.type.corporate">Korporat</option>
+                    <option value="private" data-i18n="contact.form.type.private">Pesta Pribadi</option>
                 </select>
-                <input type="date">
-                <textarea rows="5" placeholder="Ceritakan kebutuhan Anda (jumlah tamu, pantangan diet, dll)..."
+                <input type="date" id="contact-date" name="date" aria-label="Tanggal Acara">
+                <textarea id="contact-message" name="message" rows="5" placeholder="Ceritakan kebutuhan Anda (jumlah tamu, pantangan diet, dll)..."
                           data-i18n="contact.form.message"></textarea>
                 <button type="submit" data-i18n="contact.form.submit">Kirim Permintaan</button>
+                <!-- Inline feedback status message replacing browser alert -->
+                <div id="contact-status" class="contact-status" role="status" aria-live="polite"></div>
                 <p style="font-size: 0.8rem; margin-top: 10px; color: #666; font-style: italic;">*Dengan mengirimkan
                     formulir ini, Anda menyetujui <a href="#" onclick="openLegalModal('terms'); return false;"
                                                      style="color: inherit; text-decoration: underline;">Syarat & Ketentuan</a> kami.</p>

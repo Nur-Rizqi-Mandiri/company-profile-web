@@ -1,6 +1,9 @@
+/* Full-width Deep Emerald luxury strip with Champagne Gold serif figures */
 .stats-section {
-    background: linear-gradient(135deg, var(--primary-color), #1e421f);
-    color: white;
+    background: linear-gradient(135deg, #1B4332 0%, #122E22 100%);
+    color: #FAF8F4;
+    border-top: 1px solid rgba(197, 160, 89, 0.3);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.3);
 }
 
 .stats-grid {
@@ -11,7 +14,17 @@
 }
 
 .stat-number {
-    font-size: 3rem;
+    font-size: 3.1rem;
     font-family: var(--font-serif);
-    font-weight: bold;
+    font-weight: 700;
+    color: #D4AF6A;
+    line-height: 1.1;
+    margin-bottom: 0.45rem;
+}
+
+.stat-item p {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: rgba(250, 248, 244, 0.85);
 }

@@ -1,39 +1,37 @@
 :root {
-    /* Light Mode (Default) */
-    --primary-color: #2c5f2d;
-    --primary-light: #4a8a4b;
-    --accent-color: #ffc107;
-    --accent-light: #ffe066;
-    --text-main: #333333;
-    --text-muted: #666666;
-    --text-light: #f4f4f4;
-    --bg-main: #ffffff;
-    --bg-alt: #f0f0f0;
-    /* Stronger Grey */
-    --grid-line: rgba(0, 0, 0, 0.05);
-    --card-bg: #ffffff;
-    --card-shadow: rgba(0, 0, 0, 0.1);
+    /* Luxury Editorial Hospitality Palette (Light Mode) */
+    --primary-color: #1B4332;
+    --primary-light: #2D6A4F;
+    --accent-color: #C5A059;
+    --accent-light: #DEC28B;
+    --text-main: #1C1917;
+    --text-muted: #57534E;
+    --text-light: #FAF8F4;
+    --bg-main: #FAF8F4;
+    --bg-alt: #F2EFE9;
+    --grid-line: rgba(28, 25, 23, 0.08);
+    --card-bg: #FFFFFF;
+    --card-shadow: rgba(27, 67, 50, 0.08);
     --font-main: 'Outfit', sans-serif;
     --font-serif: 'Playfair Display', serif;
-    --header-bg: rgba(255, 255, 255, 0.95);
+    --header-bg: rgba(250, 248, 244, 0.94);
 }
 
 body.dark-theme {
-    /* Dark Mode */
-    --primary-color: #3a7d3c;
-    --primary-light: #5cb35d;
-    --accent-color: #ffca28;
-    --accent-light: #ffe082;
-    --text-main: #e0e0e0;
-    --text-muted: #b0b0b0;
-    --text-light: #f4f4f4;
-    --bg-main: #121212;
-    --bg-alt: #252525;
-    /* Visible contrast against 121212 */
-    --grid-line: rgba(255, 255, 255, 0.05);
-    --card-bg: #1e1e1e;
-    --card-shadow: rgba(0, 0, 0, 0.3);
-    --header-bg: rgba(18, 18, 18, 0.95);
+    /* Luxury Editorial Hospitality Palette (Dark Mode) */
+    --primary-color: #40916C;
+    --primary-light: #52B788;
+    --accent-color: #D4AF6A;
+    --accent-light: #E6CB96;
+    --text-main: #F5F2EB;
+    --text-muted: #A8A29E;
+    --text-light: #FAF8F4;
+    --bg-main: #141413;
+    --bg-alt: #1C1B19;
+    --grid-line: rgba(245, 242, 235, 0.09);
+    --card-bg: #22211F;
+    --card-shadow: rgba(0, 0, 0, 0.35);
+    --header-bg: rgba(20, 20, 19, 0.94);
 }
 
 * {
@@ -161,15 +159,19 @@ img {
 }
 
 .btn-cta {
+    /* Refined pill CTA button using luxury emerald palette */
     background: var(--primary-color);
     color: var(--text-light);
-    padding: 0.5rem 1.2rem;
-    border-radius: 4px;
-    transition: background 0.3s;
+    padding: 0.6rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: background 0.25s ease, transform 0.2s ease;
 }
 
 .btn-cta:hover {
-    background: #1e421f;
+    background: var(--primary-light);
+    transform: translateY(-1px);
 }
 
 .btn-cta.small {

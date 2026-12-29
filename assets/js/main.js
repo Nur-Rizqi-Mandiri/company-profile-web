@@ -29,15 +29,15 @@ const sections = [
     { id: 'footer-container', file: 'assets/page/footer.html' },
     { id: 'floating-wa-container', file: 'assets/page/floating-wa.html' },
     { id: 'popup-promo-container', file: 'assets/page/popup-promo.html' },
-    { id: 'video-modal-container', file: 'assets/page/video-modal.html' },
+    // Single video modal entry (removed duplicate fetch)
     { id: 'video-modal-container', file: 'assets/page/video-modal.html' },
     { id: 'popup-gallery-container', file: 'assets/page/popup-gallery.html' },
     { id: 'legal-modal-container', file: 'assets/page/legal-modal.html' },
     { id: 'cookie-consent-container', file: 'assets/page/cookie-consent.html' }
 ];
 
-// Configurable Variable (Change this to 'gallery', 'promo', or 'none')
-const ACTIVE_POPUP = 'promo';
+// Disabled intrusive 3s promo popup (replaced by subtle top announcement bar in header)
+const ACTIVE_POPUP = 'none';
 
 // Function to load a single HTML file
 async function loadSection(id, file) {
@@ -80,6 +80,11 @@ async function loadSection(id, file) {
         // Initialize Menu Carousel
         if (id === 'menu-container' && typeof window.initMenuCarousel === 'function') {
             window.initMenuCarousel(document.getElementById(id));
+        }
+
+        // Initialize Budget Estimator inside Packages section
+        if (id === 'packages-container' && typeof window.initBudgetCalculator === 'function') {
+            window.initBudgetCalculator(document.getElementById(id));
         }
 
 
@@ -175,6 +180,18 @@ function applyConfig(container = document) {
         link.href = `https://wa.me/${CONFIG.contact.whatsapp}`;
     });
 
+    // Inject Google Maps embed URL into contact map iframe when present
+    const mapFrame = container.querySelector('#contact-map-frame');
+    if (mapFrame && CONFIG.contact.maps_embed_url) {
+        mapFrame.src = CONFIG.contact.maps_embed_url;
+    }
+
+    // Sync printable catalog URL from central config
+    const catalogLink = container.querySelector('#menu-catalog-link');
+    if (catalogLink && CONFIG.contact.catalog_url) {
+        catalogLink.href = CONFIG.contact.catalog_url;
+    }
+
 
     // Apply Trusted Logos
     const trustedContainer = container.querySelector('#trusted-logo-container');
@@ -218,13 +235,18 @@ function applyConfig(container = document) {
         CONFIG.menu_items.forEach((item, index) => {
             const div = document.createElement('div');
             div.className = 'menu-item wow animate__animated animate__fadeInUp';
-            // Simple delay stagger
-            // div.setAttribute('data-wow-delay', `${index * 0.1}s`);
+            // Tag each card with category for client-side category filtering
+            div.dataset.category = item.category || 'all';
+            // Build dietary badges markup (Halal, Vegetarian, Gluten-Free)
+            const dietaryHtml = (item.dietary || [])
+                .map(tag => `<span class="dietary-badge">${tag}</span>`)
+                .join('');
             div.innerHTML = `
                 <img src="${item.image}" alt="${item.title}" loading="lazy">
                 <div class="menu-card-overlay">
                     <h3 data-i18n="menu.item${index}.title">${item.title}</h3>
                     <p data-i18n="menu.item${index}.desc">${item.desc}</p>
+                    <div class="menu-dietary-badges">${dietaryHtml}</div>
                 </div>
             `;
             menuContainer.appendChild(div);
@@ -233,6 +255,8 @@ function applyConfig(container = document) {
 
     // 3. Render Packages
     if (CONFIG.packages) {
+        // Helper to format IDR starting price per pax
+        const fmtRp = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
         const renderPkgTab = (tabId, pkgData) => {
             const pkgContainer = container.querySelector(`#pkg-${tabId}-container`);
             if (pkgContainer && pkgData) {
@@ -241,6 +265,8 @@ function applyConfig(container = document) {
                     const isFeatured = pkg.badge ? 'featured' : '';
                     const featuresHtml = pkg.features.map(f => `<li>${f}</li>`).join('');
                     const badgeHtml = pkg.badge ? `<div class="pkg-badge">${pkg.badge}</div>` : '';
+                    // Display per-pax starting price when configured
+                    const priceHtml = pkg.pricePerPax ? `<div class="pkg-price">${fmtRp(pkg.pricePerPax)} <span>/ pax</span></div>` : '';
 
                     const div = document.createElement('div');
                     div.className = `package-card ${isFeatured} wow animate__animated animate__zoomIn`;
@@ -249,8 +275,9 @@ function applyConfig(container = document) {
                     div.innerHTML = `
                         ${badgeHtml}
                         <div class="pkg-header">${pkg.name}</div>
+                        ${priceHtml}
                         <ul class="pkg-features">${featuresHtml}</ul>
-                        <a href="#contact" class="btn-cta small" data-i18n="packages.btn">Pilih Paket</a>
+                        <a href="#contact-container" class="btn-cta small" onclick="window.selectPackage('${tabId}', '${pkg.name.replace(/'/g, "\\'")}'); return false;" data-i18n="packages.btn">Pilih Paket</a>
                     `;
                     pkgContainer.appendChild(div);
                 });
@@ -335,15 +362,22 @@ function applyConfig(container = document) {
         });
     }
 
-    // 7. Render Features
+    // 7. Render Features (editorial borderless grid with gold 01-04 index)
     const featuresContainer = container.querySelector('#features-grid-container');
     if (featuresContainer && CONFIG.features) {
         featuresContainer.innerHTML = '';
-        CONFIG.features.forEach((item) => {
+        CONFIG.features.forEach((item, index) => {
             const div = document.createElement('div');
-            div.className = 'feature-card wow animate__animated animate__fadeInUp';
+            div.className = 'feature-card';
+            // Format zero-padded editorial index (01, 02, 03, 04)
+            const idxLabel = String(index + 1).padStart(2, '0');
+            // Render Font Awesome icon when configured instead of raw emoji
+            const iconHtml = item.icon && item.icon.includes('fa-')
+                ? `<i class="${item.icon}" aria-hidden="true"></i>`
+                : item.icon;
             div.innerHTML = `
-                <div class="feature-icon">${item.icon}</div>
+                <span class="feature-index">${idxLabel}</span>
+                <div class="feature-icon">${iconHtml}</div>
                 <h3 data-i18n="features.${item.id}.title">${item.title}</h3>
                 <p data-i18n="features.${item.id}.desc">${item.desc}</p>
             `;
@@ -351,21 +385,32 @@ function applyConfig(container = document) {
         });
     }
 
-    // 8. Render Services
+    // 8. Render Services (image-first 4:5 editorial cards with dark scrim)
     const servicesContainer = container.querySelector('#services-grid-container');
     if (servicesContainer && CONFIG.services) {
         servicesContainer.innerHTML = '';
         CONFIG.services.forEach((service, index) => {
             const div = document.createElement('div');
-            div.className = 'service-card wow animate__animated animate__fadeInUp';
-            if (index === 1) div.setAttribute('data-wow-delay', '0.2s');
-            if (index === 2) div.setAttribute('data-wow-delay', '0.4s');
+            div.className = 'service-card service-card-editorial';
+            // Apply full-bleed background photograph from CONFIG.services
+            if (service.image) {
+                div.style.backgroundImage = `url('${service.image}')`;
+            }
+            // Open detail modal when clicking anywhere on card
+            div.onclick = () => window.openServicePopup(index);
+            // Render Font Awesome icon when configured instead of raw emoji
+            const iconHtml = service.icon && service.icon.includes('fa-')
+                ? `<i class="${service.icon}" aria-hidden="true"></i>`
+                : service.icon;
 
             div.innerHTML = `
-                <div class="service-icon">${service.icon}</div>
-                <h3 data-i18n="services.${service.id}.title">${service.title}</h3>
-                <p data-i18n="services.${service.id}.desc">${service.desc}</p>
-                <div class="service-link" onclick="window.openServicePopup(${index})" data-i18n="services.learn_more">Selengkapnya <i class="fas fa-arrow-right"></i></div>
+                <div class="service-card-scrim"></div>
+                <div class="service-card-inner">
+                    <div class="service-icon">${iconHtml}</div>
+                    <h3 data-i18n="services.${service.id}.title">${service.title}</h3>
+                    <p data-i18n="services.${service.id}.desc">${service.desc}</p>
+                    <div class="service-link" data-i18n="services.learn_more">Selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
+                </div>
             `;
             servicesContainer.appendChild(div);
         });
@@ -438,12 +483,10 @@ function applyConfig(container = document) {
         });
     }
 
-    // 11. Render Testimonials
+    // 11. Render Testimonials (Uniform Luxury Cards without random pastel colors)
     const testimonialsContainer = container.querySelector('#testimonial-grid-container');
     if (testimonialsContainer && CONFIG.testimonials) {
         testimonialsContainer.innerHTML = '';
-
-        const pastelColors = ['#FFD1DC', '#E0F7FA', '#F3E5F5', '#FFF9C4', '#E1F5FE', '#F1F8E9', '#FFE0B2', '#D1C4E9'];
 
         const getInitials = (name) => {
             const parts = name.split(' ');
@@ -453,14 +496,9 @@ function applyConfig(container = document) {
 
         const renderTestimonial = (item, index) => {
             const div = document.createElement('div');
-            div.className = 'testimonial-card wow animate__animated animate__fadeInUp';
+            div.className = 'testimonial-card';
 
-            // Random color
-            const randomColor = pastelColors[Math.floor(Math.random() * pastelColors.length)];
-            div.style.backgroundColor = randomColor;
-
-            // Initials or Image
-            // Use author name, strip everything after comma if present (e.g. "Rina, Klien")
+            // Extract author initials when no avatar image is provided
             const cleanName = item.author.split(',')[0].trim();
             const initials = getInitials(cleanName);
 
@@ -471,9 +509,18 @@ function applyConfig(container = document) {
                 avatarContent = initials;
             }
 
+            // Render uniform editorial card with 5-star rating and gold serif quote
             div.innerHTML = `
                 <div class="testimonial-header">
                     <div class="testimonial-avatar">${avatarContent}</div>
+                    <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+                </div>
+                <div class="testimonial-stars" aria-label="5 dari 5 bintang">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
                 </div>
                 <div class="testimonial-content">
                     <p data-i18n="testimonials.${index + 1}.text">${item.text}</p>
@@ -486,8 +533,6 @@ function applyConfig(container = document) {
         CONFIG.testimonials.forEach((item, index) => {
             testimonialsContainer.appendChild(renderTestimonial(item, index));
         });
-
-
     }
 
     // Expose render functions for lazy loading
@@ -515,7 +560,18 @@ function applyConfig(container = document) {
             certContainer.innerHTML = '';
             CONFIG.certifications.forEach((item, index) => {
                 const div = document.createElement('div');
-                div.className = 'cert-item wow animate__animated animate__fadeInUp';
+                // Make certification card interactive with keyboard and click preview support
+                div.className = 'cert-item clickable wow animate__animated animate__fadeInUp';
+                div.setAttribute('role', 'button');
+                div.setAttribute('tabindex', '0');
+                div.setAttribute('aria-label', `${item.title} - ${item.number}`);
+                div.onclick = () => window.openCertModal(index);
+                div.onkeydown = (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        window.openCertModal(index);
+                    }
+                };
                 if (index > 0) div.setAttribute('data-wow-delay', `${index * 0.1}s`);
                 const isImage = item.icon.includes('/') || item.icon.includes('.');
                 const isFA = item.icon.includes('fa-');
@@ -530,6 +586,7 @@ function applyConfig(container = document) {
                     <div class="cert-number">${item.number}</div>
                     <p class="cert-issuer">${item.issuer}</p>
                     <div class="cert-status"><span class="status-dot"></span> <span data-i18n="certifications.verified">Terverifikasi</span></div>
+                    <div class="cert-view-hint" data-i18n="certifications.view">Lihat Detail Sertifikat</div>
                 </div>
             `;
                 certContainer.appendChild(div);
@@ -559,8 +616,10 @@ window.openLegalModal = async function (type) {
         return;
     }
 
-    // Set Title
-    titleEl.textContent = type === 'terms' ? 'Syarat & Ketentuan' : 'Kebijakan Privasi';
+    // Set translated legal modal title based on active language
+    const titleKey = type === 'terms' ? 'legal.terms.title' : 'legal.privacy.title';
+    const fallbackTitle = type === 'terms' ? 'Syarat & Ketentuan' : 'Kebijakan Privasi';
+    titleEl.textContent = (typeof translations !== 'undefined' && translations[currentLang] && translations[currentLang][titleKey]) || fallbackTitle;
 
     // Show Loading
     bodyEl.innerHTML = '<div class="loading-spinner">Loading...</div>';
@@ -647,28 +706,51 @@ function initScripts() {
 
 function initContactForm() {
     const form = document.querySelector('#contact-container form');
-    if (form) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            // Simulate sending
-            const btn = form.querySelector('button[type="submit"]');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = 'Mengirim...';
-            btn.disabled = true;
+    // Prevent duplicate submit handler bindings
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
 
-            setTimeout(() => {
-                alert('Pesan Anda berhasil terkirim! Tim kami akan segera menghubungi Anda.');
-                form.reset();
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }, 1500);
-        });
-    }
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Collect structured inquiry fields from form
+        const name = (form.querySelector('#contact-name')?.value || '').trim();
+        const email = (form.querySelector('#contact-email')?.value || '').trim();
+        const typeEl = form.querySelector('#contact-type');
+        const eventType = typeEl && typeEl.selectedIndex > 0 ? typeEl.options[typeEl.selectedIndex].text : '-';
+        const eventDate = form.querySelector('#contact-date')?.value || '-';
+        const message = (form.querySelector('#contact-message')?.value || '').trim();
+
+        // Format WhatsApp inquiry payload
+        const waText = [
+            `Halo ${CONFIG.company.name}, saya ingin konsultasi katering:`,
+            `Nama: ${name}`,
+            `Email: ${email}`,
+            `Jenis Acara: ${eventType}`,
+            `Tanggal: ${eventDate}`,
+            `Detail: ${message || '-'}`
+        ].join('\n');
+
+        // Show inline status confirmation instead of blocking browser alert
+        const statusEl = form.querySelector('#contact-status');
+        if (statusEl) {
+            const sentMsg = (typeof translations !== 'undefined' && translations[currentLang]?.['contact.form.sent'])
+                || 'Mengarahkan ke WhatsApp dengan detail pesanan Anda...';
+            statusEl.textContent = sentMsg;
+            statusEl.classList.add('show');
+        }
+
+        // Open prefilled WhatsApp chat in new tab
+        const waUrl = `https://wa.me/${CONFIG.contact.whatsapp}?text=${encodeURIComponent(waText)}`;
+        window.open(waUrl, '_blank', 'noopener');
+        form.reset();
+    });
 }
 
 function initTestimonialsSmoothScroll() {
     const track = document.getElementById('testimonial-grid-container');
-    if (!track) return;
+    // Abort if container missing or already initialized to prevent double cloning/RAF
+    if (!track || track.dataset.initialized === 'true') return;
+    track.dataset.initialized = 'true';
 
     // Clone items for infinite loop illusion
     const items = Array.from(track.children);
@@ -695,6 +777,10 @@ function initTestimonialsSmoothScroll() {
     let isDragging = false;
     let scrollLeftAtStart = 0;
 
+    // Cancel any previous animation loop before starting a new one
+    if (window._testimonialRafId) {
+        cancelAnimationFrame(window._testimonialRafId);
+    }
     const animate = () => {
         if (!isPaused) {
             x -= speed;
@@ -705,7 +791,8 @@ function initTestimonialsSmoothScroll() {
             }
             track.style.transform = `translateX(${x}px)`;
         }
-        animationId = requestAnimationFrame(animate);
+        // Track animation frame id globally so it can be cancelled if needed
+        window._testimonialRafId = requestAnimationFrame(animate);
     };
 
     // Start animation
@@ -772,7 +859,9 @@ window.openGalleryPreview = function (src, title, desc) {
         showcaseImg.alt = title || 'Gallery Preview';
     }
 
-    // Show popup
+    // Show popup using flex display so popup.js close transition matches
+    popup.style.display = 'flex';
+    popup.offsetHeight;
     popup.classList.add('show');
     document.body.style.overflow = 'hidden';
 
@@ -784,13 +873,7 @@ window.openGalleryPreview = function (src, title, desc) {
     }
 }
 
-window.closeGalleryPopup = function () {
-    const popup = document.getElementById('gallery-popup');
-    if (popup) {
-        popup.classList.remove('show');
-        document.body.style.overflow = '';
-    }
-}
+// closeGalleryPopup is defined once in assets/js/popup.js (handles animation + overflow reset)
 
 function initGlobalImagePreview() {
     document.body.addEventListener('click', (e) => {
@@ -821,6 +904,9 @@ function initGlobalImagePreview() {
             target.closest('.step-icon') ||
             target.closest('.cert-icon-wrapper') ||
             target.closest('.video-item') || // Videos handle their own click
+            target.closest('.floating-wa') || // Exclude floating WA mascot concierge
+            target.closest('.faq-mascot-wrap') || // Exclude FAQ mascot illustration
+            target.closest('.cookie-banner') || // Exclude cookie banner mascot
             target.closest('.popup-gallery-content')) { // Don't click image inside popup
             return;
         }
@@ -930,19 +1016,24 @@ window.openServicePopup = function (index) {
     const modalContainer = document.getElementById('service-modal-container');
     if (!modalContainer) return;
 
+    // Render Font Awesome icon cleanly inside service detail modal
+    const serviceIconHtml = service.icon && service.icon.includes('fa-')
+        ? `<i class="${service.icon}" aria-hidden="true"></i>`
+        : service.icon;
+
     modalContainer.innerHTML = `
         <div id="service-modal" class="service-modal-overlay">
-            <div class="service-modal-content animate__animated animate__zoomIn">
-                <button class="service-modal-close" onclick="window.closeServicePopup()">&times;</button>
+            <div class="service-modal-content animate__animated animate__fadeIn">
+                <button class="service-modal-close" aria-label="Tutup" onclick="window.closeServicePopup()">&times;</button>
                 <div class="service-modal-body">
                     <div class="service-modal-image">
                         <img src="${service.image}" alt="${service.title}">
                     </div>
                     <div class="service-modal-text">
-                        <div class="service-modal-icon">${service.icon}</div>
+                        <div class="service-modal-icon">${serviceIconHtml}</div>
                         <h2 data-i18n="services.${service.id}.title">${service.title}</h2>
                         <p class="service-long-desc" data-i18n="services.${service.id}.longDesc">${service.longDesc}</p>
-                        <a href="#contact" class="hero-btn" onclick="window.closeServicePopup()" data-i18n="services.modal.order">Pesan Sekarang</a>
+                        <a href="#contact-container" class="hero-btn" onclick="window.closeServicePopup()" data-i18n="services.modal.order">Pesan Sekarang</a>
                     </div>
                 </div>
             </div>
@@ -975,3 +1066,163 @@ window.closeServicePopup = function () {
         }, 300);
     }
 };
+
+// Filter desktop menu grid by cuisine category
+window.filterMenu = function (category, clickedBtn) {
+    // Update active pill styling
+    document.querySelectorAll('.menu-filter-btn').forEach(btn => btn.classList.remove('active'));
+    if (clickedBtn) clickedBtn.classList.add('active');
+
+    // Toggle visibility of menu cards matching selected category
+    document.querySelectorAll('#menu-grid-container .menu-item').forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.style.display = match ? '' : 'none';
+    });
+};
+
+// Prefill contact form and scroll smoothly when user clicks "Pilih Paket"
+window.selectPackage = async function (tabId, pkgName) {
+    const contactEl = document.getElementById('contact-container');
+    if (!contactEl) return;
+
+    // Ensure lazy-loaded contact section is mounted before prefilling inputs
+    if (!contactEl.querySelector('#contact-form')) {
+        await loadSection('contact-container', 'assets/page/contact.html');
+    }
+
+    // Map package tab id to contact event type value
+    const typeMap = { wedding: 'wedding', corporate: 'corporate', social: 'private' };
+    const typeSelect = contactEl.querySelector('#contact-type');
+    if (typeSelect && typeMap[tabId]) {
+        typeSelect.value = typeMap[tabId];
+    }
+
+    // Prefill message box with chosen package name
+    const msgInput = contactEl.querySelector('#contact-message');
+    if (msgInput) {
+        msgInput.value = `Saya tertarik dengan paket "${pkgName}" (${tabId}). Mohon informasi detail penawaran dan ketersediaan jadwal.`;
+    }
+
+    // Scroll to contact section and focus name input for fast conversion
+    contactEl.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => contactEl.querySelector('#contact-name')?.focus(), 500);
+};
+
+// Initialize interactive budget estimator inside packages section
+window.initBudgetCalculator = function (container) {
+    const eventSelect = container.querySelector('#calc-event');
+    const pkgSelect = container.querySelector('#calc-package');
+    const paxInput = container.querySelector('#calc-pax');
+    const totalEl = container.querySelector('#calc-total-price');
+    const noteEl = container.querySelector('#calc-unit-note');
+    const waBtn = container.querySelector('#calc-wa-btn');
+
+    if (!eventSelect || !pkgSelect || !paxInput || !totalEl) return;
+
+    // Currency formatter for IDR
+    const fmtRp = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+
+    // Populate package dropdown whenever event category changes
+    const populatePackages = () => {
+        const list = (CONFIG.packages && CONFIG.packages[eventSelect.value]) || [];
+        pkgSelect.innerHTML = '';
+        list.forEach((pkg, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.textContent = `${pkg.name} (${fmtRp(pkg.pricePerPax || 0)}/pax)`;
+            pkgSelect.appendChild(opt);
+        });
+        recalculate();
+    };
+
+    // Recompute estimated total price and unit note
+    const recalculate = () => {
+        const list = (CONFIG.packages && CONFIG.packages[eventSelect.value]) || [];
+        const pkg = list[parseInt(pkgSelect.value, 10)] || list[0];
+        if (!pkg) return;
+
+        const minPax = pkg.minPax || 10;
+        const pax = Math.max(minPax, parseInt(paxInput.value, 10) || minPax);
+        const total = pax * (pkg.pricePerPax || 0);
+
+        totalEl.textContent = fmtRp(total);
+        if (noteEl) {
+            noteEl.textContent = `${fmtRp(pkg.pricePerPax || 0)} × ${pax} pax (min. ${minPax} pax)`;
+        }
+    };
+
+    // Bind live recalculation events
+    eventSelect.addEventListener('change', populatePackages);
+    pkgSelect.addEventListener('change', recalculate);
+    paxInput.addEventListener('input', recalculate);
+
+    // Open WhatsApp with prefilled budget estimate
+    if (waBtn) {
+        waBtn.addEventListener('click', () => {
+            const list = (CONFIG.packages && CONFIG.packages[eventSelect.value]) || [];
+            const pkg = list[parseInt(pkgSelect.value, 10)] || list[0];
+            if (!pkg) return;
+            const pax = Math.max(pkg.minPax || 10, parseInt(paxInput.value, 10) || (pkg.minPax || 10));
+            const text = `Halo ${CONFIG.company.name}, saya menggunakan kalkulator estimasi:\nKategori: ${eventSelect.value}\nPaket: ${pkg.name}\nJumlah Tamu: ${pax} pax\nEstimasi: ${totalEl.textContent}\nMohon informasi detailnya.`;
+            window.open(`https://wa.me/${CONFIG.contact.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        });
+    }
+
+    // Initial render
+    populatePackages();
+};
+
+// Open interactive certification detail modal
+window.openCertModal = function (index) {
+    const cert = CONFIG.certifications && CONFIG.certifications[index];
+    const container = document.getElementById('cert-modal-container');
+    if (!cert || !container) return;
+
+    // Render Font Awesome icon cleanly inside certificate detail modal
+    const certIconHtml = cert.icon && cert.icon.includes('fa-')
+        ? `<i class="${cert.icon}" style="color: var(--accent-color);" aria-hidden="true"></i>`
+        : cert.icon;
+
+    // Render accessible dialog with certification number, issuer, and details
+    container.innerHTML = `
+        <div id="cert-modal" class="cert-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+            <div class="cert-modal-card animate__animated animate__fadeIn">
+                <button type="button" class="cert-modal-close" aria-label="Tutup" onclick="window.closeCertModal()">&times;</button>
+                <div style="font-size: 2.75rem; margin-bottom: 0.5rem;">${certIconHtml}</div>
+                <h3 id="cert-modal-title">${cert.title}</h3>
+                <div class="cert-preview-frame">
+                    <div class="cert-number">${cert.number}</div>
+                    <p style="margin-top: 0.5rem; font-weight: 600;">${cert.issuer}</p>
+                    <p style="margin-top: 0.25rem; font-size: 0.85rem; color: var(--primary-color);">${cert.validUntil || 'Terverifikasi'}</p>
+                </div>
+                <p style="font-size: 0.95rem; color: var(--text-muted);">${cert.details || ''}</p>
+            </div>
+        </div>
+    `;
+    document.body.style.overflow = 'hidden';
+
+    // Close modal when clicking outside the dialog card
+    const overlay = document.getElementById('cert-modal');
+    overlay.onclick = (e) => {
+        if (e.target === overlay) window.closeCertModal();
+    };
+};
+
+// Close certification detail modal and restore body scroll
+window.closeCertModal = function () {
+    const container = document.getElementById('cert-modal-container');
+    if (container && container.innerHTML !== '') {
+        container.innerHTML = '';
+        document.body.style.overflow = '';
+    }
+};
+
+// Global Escape key handler to close any open modal for keyboard accessibility
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (typeof window.closeLegalModal === 'function') window.closeLegalModal();
+    if (typeof window.closeGalleryPopup === 'function') window.closeGalleryPopup();
+    if (typeof window.closePopup === 'function') window.closePopup();
+    if (typeof window.closeServicePopup === 'function') window.closeServicePopup();
+    if (typeof window.closeCertModal === 'function') window.closeCertModal();
+});

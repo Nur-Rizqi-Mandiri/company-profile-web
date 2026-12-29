@@ -1,9 +1,9 @@
 .hero {
-    background: linear-gradient(135deg, #FFF9EB 0%, #FFF1F0 100%);
-    /* Cheerful warm gradient */
-    min-height: calc(100vh - 60px);
-    padding: 2rem 0;
-    margin-top: 60px;
+    /* Refined editorial alabaster backdrop with subtle radial warmth */
+    background: radial-gradient(circle at 80% 25%, rgba(197, 160, 89, 0.12), transparent 55%), var(--bg-main);
+    min-height: calc(100vh - 64px);
+    padding: 3.5rem 0 2.5rem;
+    margin-top: 64px;
     position: relative;
     overflow: hidden;
     display: flex;
@@ -11,8 +11,85 @@
     transition: background-color 0.3s ease;
 }
 
-[data-theme="dark"] .hero {
-    background-color: var(--bg-main);
+/* Dark mode hero surface aligned with body.dark-theme */
+body.dark-theme .hero {
+    background: radial-gradient(circle at 80% 25%, rgba(212, 175, 106, 0.1), transparent 55%), var(--bg-main);
+}
+
+/* Editorial eyebrow credential badge */
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    background: rgba(197, 160, 89, 0.08);
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.hero-eyebrow i {
+    color: var(--accent-color);
+}
+
+/* Dual CTA row in hero */
+.hero-cta-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+/* Secondary outline CTA matching luxury palette */
+.hero-btn-outline {
+    padding: 0.95rem 2.2rem;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 50px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+    display: inline-block;
+}
+
+.hero-btn-outline:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Subtle horizontal credibility strip */
+.hero-trust-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--grid-line);
+}
+
+.hero-trust-strip strong {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+@media (min-width: 900px) {
+    .hero-cta-group,
+    .hero-trust-strip {
+        justify-content: flex-start;
+    }
 }
 
 /* Cheerful Background Decorations */
@@ -290,14 +367,15 @@
     /* Slow zoom in when active */
 }
 
-/* Special Offer Badge - Floating Card Style */
+/* Special Offer Badge - Refined Luxury Floating Card */
 .special-offer-badge {
     position: absolute;
-    bottom: -20px;
+    bottom: -16px;
     right: -10px;
-    background: white;
+    background: var(--card-bg);
     color: var(--text-main);
-    padding: 1rem 1.5rem;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    padding: 1rem 1.4rem;
     border-radius: 12px;
     display: flex;
     flex-direction: column;

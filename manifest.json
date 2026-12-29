@@ -1,0 +1,22 @@
+{
+  "name": "PT. Nur Rizqi Mandiri | Katering Premium Jakarta",
+  "short_name": "NRM Katering",
+  "description": "Layanan katering premium di Jakarta untuk pernikahan, korporat, nasi box, dan prasmanan halal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#1B4332",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "assets/img/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "assets/img/hero/hero_carousel_1_premium_buffet.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,11 +1,19 @@
 <section id="faq">
     <div class="section-padding">
-        <div class="section-title">
-            <h2 data-i18n="faq.title">Pertanyaan Umum (FAQ)</h2>
-            <p data-i18n="faq.subtitle">Hal yang sering ditanyakan oleh klien kami</p>
-        </div>
-        <div class="faq-container" id="faq-list-container">
-            <!-- Dynamic FAQ Items will be injected here -->
+        <!-- 2-column editorial FAQ layout: sticky heading on left, clean accordion on right -->
+        <div class="faq-layout">
+            <div class="faq-intro">
+                <h2 data-i18n="faq.title">Pertanyaan Umum (FAQ)</h2>
+                <p data-i18n="faq.subtitle">Hal yang sering ditanyakan oleh klien kami</p>
+                <a href="#contact-container" class="btn-cta faq-cta" data-i18n="cta.btn">Konsultasi Sekarang</a>
+                <!-- Friendly brand mascot illustration anchored under sticky FAQ intro -->
+                <div class="faq-mascot-wrap">
+                    <img src="assets/img/mascot/mascot-wave.png" alt="Mascot Nur Rizqi Mandiri" class="faq-mascot" loading="lazy">
+                </div>
+            </div>
+            <div class="faq-container" id="faq-list-container">
+                <!-- Dynamic FAQ Items will be injected here -->
+            </div>
         </div>
     </div>
 </section>

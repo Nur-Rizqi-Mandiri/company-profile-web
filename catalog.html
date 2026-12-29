@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- Basic metadata for printable catering catalog -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Menu & Paket 2026 | PT. Nur Rizqi Mandiri</title>
+    <meta name="theme-color" content="#2c5f2d">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Clean print-friendly layout variables */
+        :root {
+            --primary: #2c5f2d;
+            --accent: #ffc107;
+            --text: #222222;
+            --muted: #555555;
+            --border: #e2e2e2;
+        }
+        /* Reset box sizing and typography */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text);
+            background: #f8f9fa;
+            line-height: 1.6;
+        }
+        /* Centered catalog sheet */
+        .catalog-sheet {
+            max-width: 960px;
+            margin: 2rem auto;
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        /* Top toolbar hidden during print */
+        .catalog-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        /* Action buttons */
+        .btn-catalog {
+            padding: 0.7rem 1.4rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            font-family: inherit;
+        }
+        .btn-primary { background: var(--primary); color: #ffffff; }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        /* Header branding */
+        .catalog-header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .catalog-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        .catalog-header p { color: var(--muted); margin-top: 0.4rem; }
+        /* Section headings */
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            font-size: 1.4rem;
+        }
+        /* Menu and package grids */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+        .catalog-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            break-inside: avoid;
+        }
+        .catalog-card h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.35rem; }
+        .catalog-card p { font-size: 0.9rem; color: var(--muted); }
+        .catalog-price { font-weight: 700; color: var(--text); margin: 0.4rem 0; }
+        .catalog-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem; }
+        .catalog-tag {
+            font-size: 0.75rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            background: #eef5ee;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .catalog-list { padding-left: 1.2rem; margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+        /* Print media overrides */
+        @media print {
+            body { background: #ffffff; }
+            .catalog-sheet { margin: 0; box-shadow: none; padding: 0; }
+            .catalog-actions { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Main printable catalog container -->
+    <main class="catalog-sheet">
+        <div class="catalog-actions">
+            <a href="index.html" class="btn-catalog btn-outline">&larr; Kembali ke Website</a>
+            <button type="button" class="btn-catalog btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        </div>
+
+        <header class="catalog-header">
+            <h1 id="cat-company-name">PT. Nur Rizqi Mandiri</h1>
+            <p id="cat-company-desc">Katalog Menu & Paket Katering Premium 2026</p>
+            <p id="cat-contact-line" style="font-size: 0.9rem; margin-top: 0.5rem;"></p>
+        </header>
+
+        <section>
+            <h2>Hidangan Khas (Signature Menu)</h2>
+            <div id="cat-menu-grid" class="catalog-grid"></div>
+        </section>
+
+        <section>
+            <h2>Paket Pernikahan (Wedding)</h2>
+            <div id="cat-pkg-wedding" class="catalog-grid"></div>
+        </section>
+
+        <section>
+            <h2>Paket Korporat (Corporate)</h2>
+            <div id="cat-pkg-corporate" class="catalog-grid"></div>
+        </section>
+
+        <section>
+            <h2>Paket Acara Pribadi (Private Events)</h2>
+            <div id="cat-pkg-social" class="catalog-grid"></div>
+        </section>
+    </main>
+
+    <!-- Load central config to populate catalog dynamically -->
+    <script src="assets/js/config.js"></script>
+    <script>
+        // Render catalog sections directly from CONFIG so prices and menus stay in sync
+        (function renderCatalog() {
+            if (typeof CONFIG === 'undefined') return;
+            // Populate header company details
+            document.getElementById('cat-company-name').textContent = CONFIG.company.name + ' — Katalog 2026';
+            document.getElementById('cat-company-desc').textContent = CONFIG.company.description;
+            document.getElementById('cat-contact-line').textContent =
+                `${CONFIG.contact.address} | ${CONFIG.contact.phone} | ${CONFIG.contact.email}`;
+
+            // Format IDR currency cleanly
+            const fmtRp = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+
+            // Render signature menu cards with category and dietary badges
+            const menuEl = document.getElementById('cat-menu-grid');
+            (CONFIG.menu_items || []).forEach(item => {
+                const tags = (item.dietary || []).map(d => `<span class="catalog-tag">${d}</span>`).join('');
+                const card = document.createElement('div');
+                card.className = 'catalog-card';
+                card.innerHTML = `<h3>${item.title}</h3><p>${item.desc}</p><div class="catalog-tags">${tags}</div>`;
+                menuEl.appendChild(card);
+            });
+
+            // Helper to render each package category
+            const renderPkgs = (elId, list) => {
+                const el = document.getElementById(elId);
+                (list || []).forEach(pkg => {
+                    const priceText = pkg.pricePerPax ? `Mulai ${fmtRp(pkg.pricePerPax)} / pax` : '';
+                    const feats = (pkg.features || []).map(f => `<li>${f}</li>`).join('');
+                    const card = document.createElement('div');
+                    card.className = 'catalog-card';
+                    card.innerHTML = `<h3>${pkg.name}</h3><div class="catalog-price">${priceText}</div><ul class="catalog-list">${feats}</ul>`;
+                    el.appendChild(card);
+                });
+            };
+
+            // Populate all three package tiers
+            renderPkgs('cat-pkg-wedding', CONFIG.packages.wedding);
+            renderPkgs('cat-pkg-corporate', CONFIG.packages.corporate);
+            renderPkgs('cat-pkg-social', CONFIG.packages.social);
+        })();
+    </script>
+</body>
+
+</html>

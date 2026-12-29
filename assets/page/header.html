@@ -1,29 +1,35 @@
-<header class="wow animate__animated animate__fadeInDown">
-    <nav>
-        <div class="logo">
+<header>
+    <!-- Non-intrusive dismissible announcement bar replacing aggressive promo popup -->
+    <div class="announcement-bar" id="announcementBar">
+        <span data-i18n="promo.box.desc">Dapatkan konsultasi gratis dan penawaran spesial untuk pemesanan pertama Anda.</span>
+        <a href="#contact-container" class="announcement-link" data-i18n="promo.claim">Dapatkan Sekarang</a>
+        <button type="button" class="announcement-close" aria-label="Tutup pengumuman" onclick="document.getElementById('announcementBar').style.display='none'">&times;</button>
+    </div>
+    <nav aria-label="Navigasi Utama">
+        <a href="#hero-container" class="logo">
             <div class="logo-circle-wrapper">
                 <img src="assets/img/logo_nrm_svg.svg" alt="PT. Nur Rizqi Mandiri" class="brand-logo">
             </div>
             <span class="logo-text">PT. Nur Rizqi Mandiri</span>
-        </div>
-        <div class="menu-toggle" id="menuToggle">
-            ☰
-        </div>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
         <div class="menu-overlay" id="menuOverlay"></div>
+        <!-- Streamlined 5-link luxury header pointing to mounted section containers -->
         <ul class="nav-links" id="navLinks">
-            <div class="menu-close" id="menuClose">&times;</div>
-            <li><a href="#about" data-i18n="nav.about">Tentang Kami</a></li>
-            <li><a href="#services" data-i18n="nav.services">Layanan</a></li>
-            <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
-            <li><a href="#packages" data-i18n="nav.packages">Paket</a></li>
-            <li><a href="#gallery" data-i18n="nav.gallery">Galeri</a></li>
-            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-            <li><a href="#contact" class="btn-cta" data-i18n="nav.order">Pesan Sekarang</a></li>
+            <li class="menu-close-item"><button type="button" class="menu-close" id="menuClose" aria-label="Tutup Menu">&times;</button></li>
+            <li><a href="#about-container" data-i18n="nav.about">Tentang Kami</a></li>
+            <li><a href="#services-container" data-i18n="nav.services">Layanan</a></li>
+            <li><a href="#menu-container" data-i18n="nav.menu">Menu</a></li>
+            <li><a href="#packages-container" data-i18n="nav.packages">Paket</a></li>
+            <li><a href="#gallery-container" data-i18n="nav.gallery">Galeri</a></li>
+            <li><a href="#contact-container" class="btn-cta" data-i18n="nav.order">Pesan Sekarang</a></li>
             <li class="lang-switcher">
-                <button id="langToggle" onclick="toggleLanguage()" class="lang-toggle">EN</button>
-                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
-                    <span class="sun-icon">☀️</span>
-                    <span class="moon-icon">🌙</span>
+                <button type="button" id="langToggle" onclick="toggleLanguage()" class="lang-toggle" aria-label="Ganti Bahasa">EN</button>
+                <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                    <span class="sun-icon"><i class="fas fa-sun" aria-hidden="true"></i></span>
+                    <span class="moon-icon"><i class="fas fa-moon" aria-hidden="true"></i></span>
                 </button>
             </li>
         </ul>

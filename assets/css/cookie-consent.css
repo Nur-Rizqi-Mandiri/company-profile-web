@@ -32,6 +32,20 @@
     gap: 1rem;
 }
 
+/* Horizontal row pairing mini mascot avatar with cookie message */
+.cookie-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.cookie-mascot {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
 .cookie-content p {
     font-size: 0.9rem;
     color: var(--text-main);

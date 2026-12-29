@@ -1,23 +1,92 @@
 .about-content {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.5rem;
     align-items: center;
 }
 
+.about-text h3 {
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
 .about-text p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* Framed image wrapper with offset gold accent */
+.about-img {
+    position: relative;
 }
 
 .about-img img {
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px var(--card-shadow);
+    border: 1px solid var(--grid-line);
     width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Floating Est. 2010 editorial badge */
+.about-since-badge {
+    position: absolute;
+    bottom: -16px;
+    right: 20px;
+    background: var(--primary-color);
+    color: #FAF8F4;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.about-since-badge span {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--accent-light);
+}
+
+.about-since-badge strong {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+}
+
+/* Founder signature block */
+.about-signature {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--grid-line);
+    display: flex;
+    flex-direction: column;
+}
+
+.signature-name {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.signature-role {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-muted);
 }
 
 @media (min-width: 768px) {
     .about-content {
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 4.5rem;
     }
 }

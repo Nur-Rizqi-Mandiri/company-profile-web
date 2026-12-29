@@ -1,30 +1,35 @@
+<!-- Clean Editorial Luxury Hero (removed playful bubbles and grid noise) -->
 <section class="hero">
-    <div class="hero-bg-decor">
-        <div class="decor-bubble bubble-1"></div>
-        <div class="decor-bubble bubble-2"></div>
-        <div class="decor-bubble bubble-3"></div>
-        <div class="decor-bubble bubble-4"></div>
-        <div class="decor-organic organic-1"></div>
-    </div>
-
     <div class="hero-container">
-        <div class="hero-text wow animate__animated animate__fadeInLeft">
-            <h1 data-i18n="hero.title">Citarasa <span class="highlight">Istimewa</span></h1>
+        <div class="hero-text">
+            <!-- Subtle editorial eyebrow credential -->
+            <div class="hero-eyebrow">
+                <i class="fas fa-award" aria-hidden="true"></i>
+                <span>Halal MUI &middot; Jakarta &middot; Est. 2010</span>
+            </div>
+            <h1 data-i18n="hero.title">Cita Rasa <span class="highlight">Istimewa</span></h1>
             <p data-i18n="hero.desc">Katering premium yang mengubah setiap acara menjadi momen tak terlupakan dengan
-                hidangan lezat dan
-                presentasi memukau.</p>
-            <p style="margin-bottom: 1rem; font-weight: bold; color: var(--primary-color);" data-i18n="hero.cs">
-                Butuh Katering untuk Acara Spesial?<br>
-                Konsultasi Gratis Sekarang!
-            </p>
-            <a href="#contact" class="hero-btn" data-i18n="hero.order">Pesan Sekarang</a>
+                hidangan lezat dan presentasi memukau.</p>
+            <!-- Dual CTA hierarchy: primary consultation + secondary package browse -->
+            <div class="hero-cta-group">
+                <a href="#contact-container" class="hero-btn" data-i18n="hero.order">Pesan Sekarang</a>
+                <a href="#packages-container" class="hero-btn-outline" data-i18n="nav.packages">Paket</a>
+            </div>
+            <!-- Compact credibility strip -->
+            <div class="hero-trust-strip">
+                <span><strong>14+</strong> <span data-i18n="stats.years">Tahun Pengalaman</span></span>
+                <span class="trust-sep" aria-hidden="true">&middot;</span>
+                <span><strong>1.200+</strong> <span data-i18n="stats.events">Event Terselenggara</span></span>
+                <span class="trust-sep" aria-hidden="true">&middot;</span>
+                <span><strong>98%</strong> <span data-i18n="stats.satisfaction">Kepuasan Klien</span></span>
+            </div>
         </div>
 
-        <div class="hero-image-container wow animate__animated animate__zoomIn">
+        <div class="hero-image-container">
             <div class="special-offer-badge">
                 <span data-i18n="hero.offer.label">Jaminan</span>
-                <div class="percent" style="font-size: 1.5rem; line-height: 1.2;">100%</div>
-                <span data-i18n="hero.offer.off">Rasa & Kualitas</span>
+                <div class="percent">100%</div>
+                <span data-i18n="hero.offer.off">Rasa &amp; Kualitas</span>
             </div>
             <div class="hero-carousel">
                 <div id="hero-slides-container" class="hero-slides">

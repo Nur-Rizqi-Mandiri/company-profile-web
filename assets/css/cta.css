@@ -1,18 +1,20 @@
 .cta-banner {
-    background: url("https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=80") center/cover;
+    background: url("https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=75&fm=webp") center/cover;
     position: relative;
-    color: white;
-    border-radius: 20px;
-    padding: 4rem 2rem;
+    color: #FAF8F4;
+    border-radius: 18px;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    padding: 4.5rem 2rem;
     text-align: center;
     overflow: hidden;
 }
 
+/* Deep Emerald overlay for refined luxury contrast */
 .cta-banner::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: linear-gradient(135deg, rgba(27, 67, 50, 0.88), rgba(18, 46, 34, 0.82));
 }
 
 .cta-banner * {
@@ -21,11 +23,26 @@
 }
 
 .cta-banner h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
+    font-family: var(--font-serif);
+    font-size: 2.4rem;
+    margin-bottom: 0.85rem;
+    color: #FAF8F4;
 }
 
+.cta-banner p {
+    color: rgba(250, 248, 244, 0.85);
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+/* High-contrast Champagne Gold CTA button on emerald scrim */
 .cta-banner a {
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
     display: inline-block;
+    background: var(--accent-color);
+    color: #1C1917;
+}
+
+.cta-banner a:hover {
+    background: var(--accent-light);
 }

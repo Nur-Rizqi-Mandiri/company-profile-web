@@ -1,7 +1,9 @@
 footer {
-    background-color: #1a1a1a;
-    color: #f4f4f4;
-    padding-top: 4rem;
+    /* Rich Charcoal luxury footer with subtle Champagne Gold top hairline */
+    background-color: #141413;
+    color: #FAF8F4;
+    border-top: 2px solid rgba(197, 160, 89, 0.45);
+    padding-top: 4.5rem;
     font-family: var(--font-main);
 }
 

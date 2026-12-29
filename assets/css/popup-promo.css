@@ -88,7 +88,8 @@
 .promo-box {
     background: var(--bg-alt);
     /* Light orange-ish */
-    border: 2px dashed var(--secondary-color);
+    /* Replaced undefined --secondary-color with Champagne Gold --accent-color */
+    border: 2px dashed var(--accent-color);
     padding: 1rem;
     width: 100%;
     margin-bottom: 2rem;

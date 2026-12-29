@@ -133,7 +133,7 @@
     }
 }
 
-/* Dark mode tweaks */
-[data-theme="dark"] .step-number {
-    color: #000;
+/* Dark mode tweaks aligned with body.dark-theme */
+body.dark-theme .step-number {
+    color: #141413;
 }
