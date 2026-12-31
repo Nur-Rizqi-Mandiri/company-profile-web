@@ -1,9 +1,10 @@
 .hero {
     /* Refined editorial alabaster backdrop with subtle radial warmth */
     background: radial-gradient(circle at 80% 25%, rgba(197, 160, 89, 0.12), transparent 55%), var(--bg-main);
-    min-height: calc(100vh - 64px);
+    /* Offset by real fixed header height (announcement bar + nav) set via JS; 64px fallback */
+    min-height: calc(100vh - var(--header-h, 64px));
     padding: 3.5rem 0 2.5rem;
-    margin-top: 64px;
+    margin-top: var(--header-h, 64px);
     position: relative;
     overflow: hidden;
     display: flex;
@@ -472,10 +473,9 @@ body.dark-theme .hero {
 
     .hero-slides {
         max-width: 100%;
-        width: 320px;
-        /* Further reduced from 400px */
-        height: 400px;
-        /* Further reduced from 500px */
+        /* Enlarged desktop hero image (was 320x400) */
+        width: 420px;
+        height: 525px;
     }
 
     .main-image-frame {
@@ -509,9 +509,8 @@ body.dark-theme .hero {
     }
 
     .hero-slides {
-        width: 380px;
-        /* Further reduced from 480px */
-        height: 480px;
-        /* Further reduced from 600px */
+        /* Enlarged wide-screen hero image (was 380x480) */
+        width: 500px;
+        height: 625px;
     }
 }

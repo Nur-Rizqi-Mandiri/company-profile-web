@@ -268,3 +268,30 @@ nav {
 .btn-login:hover::after {
     opacity: 1;
 }
+
+
+/* Compact desktop toolbar: slimmer announcement bar, nav padding, and logo */
+@media (min-width: 901px) {
+    .announcement-bar {
+        font-size: 0.78rem;
+        padding-top: 0.3rem;
+        padding-bottom: 0.3rem;
+    }
+
+    nav {
+        padding: 0.4rem 2rem;
+    }
+
+    header .logo .logo-circle-wrapper {
+        width: 46px;
+        height: 46px;
+    }
+
+    .logo {
+        font-size: 1.05rem;
+    }
+
+    .nav-links a.btn-cta {
+        padding: 0.5rem 1.25rem;
+    }
+}

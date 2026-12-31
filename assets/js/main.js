@@ -1271,3 +1271,17 @@ document.addEventListener('keydown', (e) => {
     if (typeof window.closeServicePopup === 'function') window.closeServicePopup();
     if (typeof window.closeCertModal === 'function') window.closeCertModal();
 });
+
+// Sync --header-h with real fixed header height (announcement bar + nav) so hero never hides under it
+(function syncHeaderHeight() {
+    const apply = (el) => document.documentElement.style.setProperty('--header-h', el.offsetHeight + 'px');
+    const init = () => {
+        // Header is injected dynamically, so retry until it exists
+        const header = document.querySelector('header');
+        if (!header) return requestAnimationFrame(init);
+        apply(header);
+        // Re-measure on resize, bar dismissal, wrapping, font load
+        new ResizeObserver(() => apply(header)).observe(header);
+    };
+    init();
+})();

@@ -46,22 +46,22 @@ const CONFIG = {
     ],
     hero_slides: [
         // Local asset placed first so LCP hero image loads instantly without external CDN latency
-        { image: "assets/img/hero/hero_carousel_1_premium_buffet.png", alt: "Premium Buffet" },
-        { image: "assets/img/hero/hero_carousel_2_chef_plating.png", alt: "Chef Plating" },
-        { image: "assets/img/hero/hero_carousel_3_corporate_lunch_box.png", alt: "Corporate Lunch Box" },
-        { image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=70&fm=webp", alt: "Hidangan Katering Segar" }
+        { image: "assets/img/hero/hero_carousel_1_premium_buffet.webp", alt: "Premium Buffet" },
+        { image: "assets/img/hero/hero_carousel_2_chef_plating.webp", alt: "Chef Plating" },
+        { image: "assets/img/hero/hero_carousel_3_corporate_lunch_box.webp", alt: "Corporate Lunch Box" },
+        { image: "assets/img/stock/1546069901-ba9599a7e63c-800.webp", alt: "Hidangan Katering Segar" }
     ],
     menu_items: [
         // Added category and dietary tags for interactive menu filtering and badges
-        { title: "Organic Green Bowls", desc: "Sayuran segar langsung dari kebun dengan saus vinaigrette.", category: "internasional", dietary: ["Halal", "Vegetarian", "Gluten-Free"], image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Prime Rib Platter", desc: "Daging iga panggang lambat dengan rempah pilihan.", category: "internasional", dietary: ["Halal", "Gluten-Free"], image: "https://images.unsplash.com/photo-1558030006-45ef64fabfa0?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Artisan Desserts", desc: "Mousse dan kue-kue buatan tangan yang lezat.", category: "dessert", dietary: ["Halal", "Vegetarian"], image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Nasi Bali Premium", desc: "Nasi campur Bali lengkap dengan sate lilit dan sambal matah.", category: "nusantara", dietary: ["Halal"], image: "https://images.unsplash.com/photo-1541518763669-279f00ed42e5?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Salmon Steak en Croûte", desc: "Salmon segar yang dipanggang dalam kulit pastry renyah.", category: "internasional", dietary: ["Halal"], image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Beef Wellington", desc: "Fillet mignon dengan duxelles jamur dalam pastry emas.", category: "internasional", dietary: ["Halal"], image: "https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Tumpeng Nusantara", desc: "Sajian tumpeng tradisional dengan lauk pauk khas Indonesia.", category: "nusantara", dietary: ["Halal"], image: "https://images.unsplash.com/photo-1581447124352-4752c1fe4154?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Dim Sum Platter", desc: "Variasi dim sum artisan yang dikukus hangat.", category: "nusantara", dietary: ["Halal"], image: "https://images.unsplash.com/photo-1496116216417-63f4306c586e?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Premium Fruit Tart", desc: "Pencuci mulut buah-buahan segar dengan krim vanilla lembut.", category: "dessert", dietary: ["Halal", "Vegetarian"], image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=70&fm=webp" }
+        { title: "Organic Green Bowls", desc: "Sayuran segar langsung dari kebun dengan saus vinaigrette.", category: "internasional", dietary: ["Halal", "Vegetarian", "Gluten-Free"], image: "assets/img/stock/1546069901-ba9599a7e63c-800.webp" },
+        { title: "Prime Rib Platter", desc: "Daging iga panggang lambat dengan rempah pilihan.", category: "internasional", dietary: ["Halal", "Gluten-Free"], image: "assets/img/stock/1544025162-d76694265947-800.webp" },
+        { title: "Artisan Desserts", desc: "Mousse dan kue-kue buatan tangan yang lezat.", category: "dessert", dietary: ["Halal", "Vegetarian"], image: "assets/img/stock/1563805042-7684c019e1cb-800.webp" },
+        { title: "Nasi Bali Premium", desc: "Nasi campur Bali lengkap dengan sate lilit dan sambal matah.", category: "nusantara", dietary: ["Halal"], image: "assets/img/stock/1512058564366-18510be2db19-800.webp" },
+        { title: "Salmon Steak en Croûte", desc: "Salmon segar yang dipanggang dalam kulit pastry renyah.", category: "internasional", dietary: ["Halal"], image: "assets/img/stock/1519708227418-c8fd9a32b7a2-800.webp" },
+        { title: "Beef Wellington", desc: "Fillet mignon dengan duxelles jamur dalam pastry emas.", category: "internasional", dietary: ["Halal"], image: "assets/img/stock/1518133910546-b6c2fb7d79e3-800.webp" },
+        { title: "Tumpeng Nusantara", desc: "Sajian tumpeng tradisional dengan lauk pauk khas Indonesia.", category: "nusantara", dietary: ["Halal"], image: "assets/img/stock/1596797038530-2c107229654b-800.webp" },
+        { title: "Dim Sum Platter", desc: "Variasi dim sum artisan yang dikukus hangat.", category: "nusantara", dietary: ["Halal"], image: "assets/img/stock/1563245372-f21724e3856d-800.webp" },
+        { title: "Premium Fruit Tart", desc: "Pencuci mulut buah-buahan segar dengan krim vanilla lembut.", category: "dessert", dietary: ["Halal", "Vegetarian"], image: "assets/img/stock/1519915028121-7d3463d20b13-800.webp" }
     ],
     packages: {
         wedding: [
@@ -83,24 +83,24 @@ const CONFIG = {
     },
     gallery_items: [
         // Replaced flaky external hotlinks with local hero assets and WebP Unsplash URLs
-        { title: "Organic Green Bowls", desc: "Sayuran segar dari kebun dengan vinaigrette khas kami.", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Tata Letak Prasmanan Elegan", desc: "Setup yang indah untuk acara pernikahan outdoor.", image: "assets/img/hero/hero_carousel_1_premium_buffet.png" },
-        { title: "Artisan Desserts", desc: "Mousse dan kue kering buatan tangan yang memanjakan lidah.", image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=70&fm=webp" },
-        { title: "Suasana Acara", desc: "Kami menciptakan pengalaman bersantap yang tak terlupakan.", image: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=70&fm=webp" }
+        { title: "Organic Green Bowls", desc: "Sayuran segar dari kebun dengan vinaigrette khas kami.", image: "assets/img/stock/1546069901-ba9599a7e63c-800.webp" },
+        { title: "Tata Letak Prasmanan Elegan", desc: "Setup yang indah untuk acara pernikahan outdoor.", image: "assets/img/hero/hero_carousel_1_premium_buffet.webp" },
+        { title: "Artisan Desserts", desc: "Mousse dan kue kering buatan tangan yang memanjakan lidah.", image: "assets/img/stock/1563805042-7684c019e1cb-800.webp" },
+        { title: "Suasana Acara", desc: "Kami menciptakan pengalaman bersantap yang tak terlupakan.", image: "assets/img/stock/1555244162-803834f70033-800.webp" }
     ],
     moments_images: [
         // Replaced fragile third-party hotlinks (gstatic, imgur, storemantap, foodunpacked) with local + WebP Unsplash URLs
-        { url: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1000&q=75&fm=webp", class: "big" },
-        { url: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=75&fm=webp", class: "tall" },
-        { url: "assets/img/hero/hero_carousel_1_premium_buffet.png", class: "" },
-        { url: "https://images.unsplash.com/photo-1470256699805-a29e1b58598a?auto=format&fit=crop&w=1000&q=75&fm=webp", class: "wide" },
-        { url: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=75&fm=webp", class: "" },
-        { url: "assets/img/hero/hero_carousel_2_chef_plating.png", class: "tall" },
-        { url: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=75&fm=webp", class: "big" },
-        { url: "assets/img/hero/hero_carousel_3_corporate_lunch_box.png", class: "wide" },
-        { url: "https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=800&q=75&fm=webp", class: "" },
-        { url: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=75&fm=webp", class: "tall" },
-        { url: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=75&fm=webp", class: "" }
+        { url: "assets/img/stock/1555244162-803834f70033-1000.webp", class: "big" },
+        { url: "assets/img/stock/1546069901-ba9599a7e63c-800.webp", class: "tall" },
+        { url: "assets/img/hero/hero_carousel_1_premium_buffet.webp", class: "" },
+        { url: "assets/img/stock/1470256699805-a29e1b58598a-1000.webp", class: "wide" },
+        { url: "assets/img/stock/1563805042-7684c019e1cb-800.webp", class: "" },
+        { url: "assets/img/hero/hero_carousel_2_chef_plating.webp", class: "tall" },
+        { url: "assets/img/stock/1519741497674-611481863552-1000.webp", class: "big" },
+        { url: "assets/img/hero/hero_carousel_3_corporate_lunch_box.webp", class: "wide" },
+        { url: "assets/img/stock/1606787366850-de6330128bfc-800.webp", class: "" },
+        { url: "assets/img/stock/1529692236671-f1f6cf9683ba-800.webp", class: "tall" },
+        { url: "assets/img/stock/1511795409834-ef04bbd61622-800.webp", class: "" }
     ],
 
     features: [
@@ -119,7 +119,7 @@ const CONFIG = {
             title: "Pernikahan",
             desc: "Dari makan malam piring yang elegan hingga prasmanan rustic, kami membuat hari besar Anda terasa nikmat.",
             longDesc: "Layanan katering pernikahan kami dirancang untuk menciptakan kenangan yang tak terlupakan. Kami menawarkan berbagai pilihan menu mulai dari hidangan tradisional nusantara yang otentik hingga menu internasional yang modern. Tim kami akan membantu Anda merencanakan setiap detail, mulai dari penyusunan menu hingga dekorasi prasmanan yang selaras dengan tema pernikahan Anda.",
-            image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+            image: "assets/img/stock/1519741497674-611481863552-800.jpg"
         },
         {
             // Translation key matching services.corporate.* in translations.js
@@ -129,7 +129,7 @@ const CONFIG = {
             title: "Korporat",
             desc: "Buat klien Anda terkesan dengan kotak makan siang yang canggih, rehat kopi, dan makan malam eksekutif.",
             longDesc: "Kami memahami pentingnya profesionalisme dalam acara korporat. Baik itu rapat dewan direksi, seminar, atau peluncuran produk, kami menyediakan layanan makanan yang efisien dan berkualitas tinggi. Kotak makan siang premium kami dikemas secara elegan, sementara layanan coffee break kami menawarkan berbagai pilihan kudapan segar dan kopi aromatik untuk menjaga energi tim Anda tetap tinggi.",
-            image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80"
+            image: "assets/img/stock/1511795409834-ef04bbd61622-800.webp"
         },
         {
             // Translation key matching services.private.* in translations.js
@@ -139,7 +139,7 @@ const CONFIG = {
             title: "Acara Pribadi",
             desc: "Ulang tahun, hari jadi, atau reuni keluarga. Kami menangani makanannya agar Anda bisa fokus menjamu tamu.",
             longDesc: "Rayakan momen spesial Anda bersama orang-orang terkasih tanpa rasa khawatir. Layanan katering acara pribadi kami mencakup berbagai jenis perayaan seperti ulang tahun, pertunangan, arisan, hingga reuni keluarga. Kami menawarkan kemudahan dengan beragam paket fleksibel yang dapat disesuaikan dengan anggaran dan preferensi rasa keluarga Anda.",
-            image: "https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&w=800&q=80"
+            image: "assets/img/stock/1530103043960-ef38714abb15-800.jpg"
         }
     ],
     history: [
