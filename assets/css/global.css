@@ -308,3 +308,20 @@ body.dark-theme .theme-toggle .sun-icon {
 body.dark-theme .theme-toggle .moon-icon {
     display: none;
 }
+
+/* Swipe hint: only shown on mobile where grids become horizontal carousels */
+.swipe-hint {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .swipe-hint {
+        display: flex;
+    }
+}

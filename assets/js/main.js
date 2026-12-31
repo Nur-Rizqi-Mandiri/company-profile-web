@@ -333,6 +333,8 @@ function applyConfig(container = document) {
             const div = document.createElement('div');
             div.className = `chaos-item ${imgData.class} wow animate__animated animate__fadeIn`;
             div.setAttribute('data-wow-delay', `${(index * 0.1) + 0.1}s`);
+            // Collapse items beyond 6 on mobile (CSS handles visibility)
+            if (index >= 6) div.classList.add('hide-extra');
 
             // Add click for preview
             div.style.cursor = 'pointer';
@@ -344,6 +346,19 @@ function applyConfig(container = document) {
             `;
             momentsContainer.appendChild(div);
         });
+
+        // Add Show More button only when items exceed collapsed limit
+        if (CONFIG.moments_images.length > 6) {
+            const showMoreMomentsBtn = document.createElement('button');
+            showMoreMomentsBtn.className = 'show-more-moments';
+            showMoreMomentsBtn.textContent = 'Lihat Semua Momen';
+            showMoreMomentsBtn.onclick = function () {
+                // Reveal hidden items and hide the button
+                momentsContainer.querySelectorAll('.hide-extra').forEach(el => el.classList.add('show-all'));
+                this.style.display = 'none';
+            };
+            momentsContainer.parentNode.appendChild(showMoreMomentsBtn);
+        }
     }
 
     // 6. Render FAQ
