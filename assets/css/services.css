@@ -89,11 +89,27 @@
 
 @media (max-width: 768px) {
     .services-grid {
-        grid-template-columns: 1fr;
+    /* Combine local mobile horizontal scroll carousel with upstream editorial card sizing */
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
         gap: 1.5rem;
+        padding: 1rem 1.5rem;
+        width: calc(100% + 3rem);
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .services-grid::-webkit-scrollbar {
+        display: none;
     }
 
     .service-card {
+        flex: 0 0 300px;
+        scroll-snap-align: center;
         min-height: 340px;
         padding: 1.75rem;
     }

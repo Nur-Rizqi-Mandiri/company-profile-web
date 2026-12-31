@@ -36,6 +36,7 @@
 /* Gold milestone node dot */
 .timeline-dot {
     position: absolute;
+    /* Keep upstream gold milestone dot matching editorial redesign */
     left: 16px;
     top: 8px;
     width: 12px;
@@ -81,6 +82,33 @@
     font-size: 0.92rem;
     line-height: 1.6;
     margin: 0;
+}
+
+/* Preserve mobile compact spacing from local changes */
+@media (max-width: 767px) {
+    .timeline-container {
+        margin-top: 2rem;
+    }
+
+    .timeline-item {
+        margin-bottom: 2rem;
+        padding-left: 40px;
+    }
+
+    .timeline-content {
+        padding: 1.2rem;
+    }
+
+    .timeline-container::before {
+        left: 15px;
+    }
+
+    .timeline-dot {
+        left: 16px;
+        width: 14px;
+        height: 14px;
+        border-width: 3px;
+    }
 }
 
 /* Desktop horizontal 4-column milestone stepper */

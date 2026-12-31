@@ -353,6 +353,7 @@ function applyConfig(container = document) {
         CONFIG.faq.forEach((item, index) => {
             const details = document.createElement('details');
             details.className = 'faq-item wow animate__animated animate__fadeInUp';
+            if (index >= 3) details.classList.add('hide-extra');
             details.setAttribute('data-wow-delay', `${index * 0.1}s`);
             details.innerHTML = `
                 <summary>${item.q}</summary>
@@ -360,14 +361,31 @@ function applyConfig(container = document) {
             `;
             faqContainer.appendChild(details);
         });
+
+        // Add Show More button
+        const showMoreFaqBtn = document.createElement('button');
+        showMoreFaqBtn.className = 'show-more-faq';
+        showMoreFaqBtn.textContent = 'Lihat FAQ Lengkap';
+        showMoreFaqBtn.onclick = function () {
+            faqContainer.querySelectorAll('.hide-extra').forEach(el => el.classList.add('show-all'));
+            this.style.display = 'none';
+        };
+        faqContainer.parentNode.appendChild(showMoreFaqBtn);
     }
 
     // 7. Render Features (editorial borderless grid with gold 01-04 index)
     const featuresContainer = container.querySelector('#features-grid-container');
     if (featuresContainer && CONFIG.features) {
+        // Add swipe hint for mobile
+        featuresContainer.insertAdjacentHTML('beforebegin', `
+            <div class="swipe-hint" data-i18n="common.swipe_hint">
+                <i class="fas fa-hand-pointer"></i> Geser untuk selengkapnya <i class="fas fa-arrow-right"></i>
+            </div>
+        `);
         featuresContainer.innerHTML = '';
         CONFIG.features.forEach((item, index) => {
             const div = document.createElement('div');
+            // Keep upstream editorial index and Font Awesome icon setup required by template below
             div.className = 'feature-card';
             // Format zero-padded editorial index (01, 02, 03, 04)
             const idxLabel = String(index + 1).padStart(2, '0');
@@ -388,9 +406,16 @@ function applyConfig(container = document) {
     // 8. Render Services (image-first 4:5 editorial cards with dark scrim)
     const servicesContainer = container.querySelector('#services-grid-container');
     if (servicesContainer && CONFIG.services) {
+        // Add swipe hint for mobile
+        servicesContainer.insertAdjacentHTML('beforebegin', `
+            <div class="swipe-hint" data-i18n="common.swipe_hint">
+                <i class="fas fa-hand-pointer"></i> Geser untuk selengkapnya <i class="fas fa-arrow-right"></i>
+            </div>
+        `);
         servicesContainer.innerHTML = '';
         CONFIG.services.forEach((service, index) => {
             const div = document.createElement('div');
+            // Keep upstream editorial service card setup (image, modal click, iconHtml) required by template below
             div.className = 'service-card service-card-editorial';
             // Apply full-bleed background photograph from CONFIG.services
             if (service.image) {
@@ -402,7 +427,6 @@ function applyConfig(container = document) {
             const iconHtml = service.icon && service.icon.includes('fa-')
                 ? `<i class="${service.icon}" aria-hidden="true"></i>`
                 : service.icon;
-
             div.innerHTML = `
                 <div class="service-card-scrim"></div>
                 <div class="service-card-inner">
@@ -461,14 +485,20 @@ function applyConfig(container = document) {
         });
     }
 
-    // 10. Render Process
+    // 11. Render Process
     const processContainer = container.querySelector('#process-steps-container');
     if (processContainer && CONFIG.process) {
+        // Add swipe hint for mobile
+        processContainer.insertAdjacentHTML('beforebegin', `
+            <div class="swipe-hint" data-i18n="common.swipe_hint">
+                <i class="fas fa-hand-pointer"></i> Geser untuk selengkapnya <i class="fas fa-arrow-right"></i>
+            </div>
+        `);
         processContainer.innerHTML = '';
         CONFIG.process.forEach((item, index) => {
             const div = document.createElement('div');
-            div.className = 'process-step wow animate__animated animate__fadeInUp';
-            if (index > 0) div.setAttribute('data-wow-delay', `${index * 0.2}s`);
+            // Remove wow on mobile to prevent visibility issues
+            div.className = 'process-step';
             div.innerHTML = `
                 <div class="step-icon">
                     <i class="${item.icon}"></i>

@@ -216,7 +216,8 @@ const translations = {
         "legal.terms.title": "Syarat & Ketentuan",
         "legal.privacy.title": "Kebijakan Privasi",
         "cookie.text": "Kami menggunakan cookies untuk meningkatkan pengalaman Anda di website ini.",
-        "cookie.btn": "Saya Mengerti"
+        "cookie.btn": "Saya Mengerti",
+        "common.swipe_hint": "Geser untuk selengkapnya"
     },
     en: {
         "nav.home": "Home",
@@ -432,6 +433,7 @@ const translations = {
         "legal.terms.title": "Terms & Conditions",
         "legal.privacy.title": "Privacy Policy",
         "cookie.text": "We use cookies to ensure you get the best experience on our website.",
-        "cookie.btn": "I Understand"
+        "cookie.btn": "I Understand",
+        "common.swipe_hint": "Slide for more"
     }
 };

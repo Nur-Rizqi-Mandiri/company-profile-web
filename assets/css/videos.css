@@ -1,6 +1,7 @@
 /* Editorial bento grid: featured video large on left, secondary stacked on right */
 .video-grid {
     display: grid;
+    /* Keep upstream editorial bento grid layout */
     grid-template-columns: 1fr;
     gap: 1.5rem;
 }
@@ -22,6 +23,8 @@
         height: 100%;
     }
 }
+
+/* Removed restriction that hid extra videos on mobile */
 
 .video-item {
     position: relative;

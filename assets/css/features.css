@@ -55,13 +55,29 @@
     line-height: 1.6;
 }
 
+/* Combine upstream card styling with local mobile horizontal scroll carousel */
 @media (max-width: 768px) {
-    .feature-card {
-        border-right: none;
-        border-bottom: 1px solid var(--grid-line);
+    .features-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        width: calc(100% + 3rem);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 1.5rem;
+        padding: 1rem 1.5rem;
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
     }
 
-    .feature-card:last-child {
-        border-bottom: none;
+    .features-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .feature-card {
+        flex: 0 0 260px;
+        scroll-snap-align: center;
+        border-right: 1px solid var(--grid-line);
     }
 }
