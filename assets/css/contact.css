@@ -63,23 +63,6 @@ button[type="submit"]:hover {
     }
 }
 
-/* Responsive Google Maps container inside contact info */
-.contact-map-wrapper {
-    margin-top: 1.5rem;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--grid-line);
-    box-shadow: 0 6px 18px var(--card-shadow);
-}
-
-/* Embedded map iframe sizing */
-.contact-map-wrapper iframe {
-    width: 100%;
-    height: 240px;
-    border: 0;
-    display: block;
-}
-
 /* Inline feedback message below contact submit button */
 .contact-status {
     display: none;

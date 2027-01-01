@@ -30,10 +30,10 @@ const translations = {
         "hero.offer.off": "Rasa & Kualitas",
 
         "about.title": "Kisah Kami",
-        "about.subtitle": "Menyajikan gairah di atas piring sejak 2010",
+        "about.subtitle": "Menyajikan kualitas dan cita rasa halal sejak 2023",
         "about.heading": "Lebih Dari Sekadar Makanan",
-        "about.p1": "Di PT. Nur Rizqi Mandiri, kami percaya bahwa katering adalah tentang menciptakan suasana. Didirikan oleh Chef Rizqi Ardiansyah, tim kami berdedikasi untuk mencari bahan lokal terbaik dan mengubahnya menjadi mahakarya kuliner.",
-        "about.p2": "Dengan pengalaman lebih dari 15 tahun dalam masakan Indonesia dan Internasional, kami menghadirkan tingkat detail, kebersihan, dan rasa yang sama pada setiap hidangan, baik untuk pertemuan intim maupun gala besar.",
+        "about.p1": "Di PT. Nur Rizqi Mandiri, kami percaya bahwa katering adalah tentang menjaga kualitas, kebersihan, dan cita rasa di setiap sajian. Dipimpin oleh Ibu Nur Hanifah, tim kami berdedikasi menghadirkan hidangan halal terbaik dari bahan segar pilihan.",
+        "about.p2": "Didukung dapur produksi berstandar SLHS Jasa Boga Golongan B dan sertifikasi Halal BPJPH dengan kapasitas 200–1.000 porsi per hari, kami siap melayani katering harian korporat, instansi, hingga acara pernikahan dan keluarga.",
 
         "services.title": "Layanan Kami",
         "services.subtitle": "Solusi khusus untuk setiap kesempatan",
@@ -244,16 +244,16 @@ const translations = {
 
         "hero.title": "Exquisite <span class=\"highlight\">Flavors</span>",
         "hero.desc": "Premium catering that transforms every event into an unforgettable moment with delicious dishes and stunning presentation.",
-        "hero.cs": "📞 Customer Service: (021) 123-4567",
+        "hero.cs": "📞 Customer Service: 0856 9569 7734",
         "hero.order": "Order Now",
         "hero.offer.label": "Guarantee",
         "hero.offer.off": "Taste & Quality",
 
         "about.title": "Our Story",
-        "about.subtitle": "Serving passion on a plate since 2010",
+        "about.subtitle": "Serving halal quality and authentic taste since 2023",
         "about.heading": "More Than Just Food",
-        "about.p1": "At PT. Nur Rizqi Mandiri, we believe that catering is about creating an atmosphere. Founded by Chef Rizqi Ardiansyah, our team is dedicated to sourcing the best local ingredients and transforming them into culinary masterpieces.",
-        "about.p2": "With over 15 years of experience in Indonesian and International cuisine, we bring the same level of detail, hygiene, and flavor to every dish, whether for intimate gatherings or large galas.",
+        "about.p1": "At PT. Nur Rizqi Mandiri, we believe catering is about maintaining quality, hygiene, and authentic taste in every dish. Led by Ms. Nur Hanifah, our team is dedicated to delivering halal meals made from carefully selected fresh ingredients.",
+        "about.p2": "Backed by a kitchen certified under SLHS Catering Class B and BPJPH Halal with a daily capacity of 200–1,000 portions, we serve corporate daily catering, government institutions, weddings, and family events.",
 
         "services.title": "Our Services",
         "services.subtitle": "Tailored solutions for every occasion",

@@ -7,25 +7,23 @@
         <div class="contact-container">
             <div class="contact-info wow animate__animated animate__fadeInLeft">
                 <h3 data-i18n="contact.info.title">Informasi Kontak</h3>
-                <p>📍 <span id="contact-address">Jl. Kuliner No. 123, Kota Makan</span></p>
-                <p>📞 <span id="contact-phone">(021) 123-4567</span></p>
-                <p>✉️ <span id="contact-email">hello@nurrizqimandiri.com</span></p>
+                <!-- Real fallback phone and email matching CONFIG.contact -->
+                <p>📞 <span id="contact-phone">0856 9569 7734 / 0858 1303 3198</span></p>
+                <p>✉️ <span id="contact-email">nurrizqicatering@gmail.com</span></p>
+                <!-- WhatsApp chat link (href injected from CONFIG.contact.whatsapp) -->
+                <p>💬 <a id="wa-link" href="#" target="_blank" rel="noopener">Chat via WhatsApp</a></p>
                 <br>
                 <p><strong data-i18n="contact.info.hours">Jam Operasional:</strong></p>
                 <div data-i18n="contact.info.days">
                     <p id="contact-hours">Sen - Jum: 09:00 - 18:00</p>
                     <p id="contact-hours-sat">Sab: 10:00 - 16:00</p>
                 </div>
-                <!-- Embedded Google Map showing service location -->
-                <div class="contact-map-wrapper">
-                    <iframe id="contact-map-frame" title="Lokasi PT. Nur Rizqi Mandiri" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-                </div>
             </div>
             <!-- Contact form integrated with WhatsApp redirect and inline feedback -->
             <form id="contact-form" class="wow animate__animated animate__fadeInRight">
                 <input type="text" id="contact-name" name="name" placeholder="Nama Anda" required data-i18n="contact.form.name">
-                <input type="email" id="contact-email" name="email" placeholder="Email Anda" required data-i18n="contact.form.email">
+                <!-- Rename input id to avoid duplicate id with contact-email span above -->
+                <input type="email" id="contact-email-input" name="email" placeholder="Email Anda" required data-i18n="contact.form.email">
                 <select id="contact-type" name="type" aria-label="Jenis Acara">
                     <option value="" data-i18n="contact.form.type">Jenis Acara</option>
                     <option value="wedding" data-i18n="contact.form.type.wedding">Pernikahan</option>

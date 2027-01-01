@@ -42,7 +42,8 @@ const ACTIVE_POPUP = 'none';
 // Function to load a single HTML file
 async function loadSection(id, file) {
     try {
-        const response = await fetch(file);
+        // Revalidate HTML partials so updated sections never stay stuck in browser fetch cache
+        const response = await fetch(file, { cache: 'no-cache' });
         if (!response.ok) throw new Error(`Failed to load ${file}`);
         document.getElementById(id).innerHTML = await response.text();
 
@@ -163,10 +164,8 @@ function applyConfig(container = document) {
     setText('footer-desc', CONFIG.company.description);
 
     // Apply Contact Info
-    setText('contact-address', CONFIG.contact.address);
     setText('contact-phone', CONFIG.contact.phone_display);
     setText('contact-email', CONFIG.contact.email);
-    setText('footer-address', CONFIG.contact.address);
     setText('footer-phone', CONFIG.contact.phone);
     setText('footer-email', CONFIG.contact.email);
 
@@ -179,12 +178,6 @@ function applyConfig(container = document) {
     waLinks.forEach(link => {
         link.href = `https://wa.me/${CONFIG.contact.whatsapp}`;
     });
-
-    // Inject Google Maps embed URL into contact map iframe when present
-    const mapFrame = container.querySelector('#contact-map-frame');
-    if (mapFrame && CONFIG.contact.maps_embed_url) {
-        mapFrame.src = CONFIG.contact.maps_embed_url;
-    }
 
     // Sync printable catalog URL from central config
     const catalogLink = container.querySelector('#menu-catalog-link');
@@ -674,7 +667,8 @@ window.openLegalModal = async function (type) {
     // Fetch Content
     const file = type === 'terms' ? 'assets/page/content-terms.html' : 'assets/page/content-privacy.html';
     try {
-        const response = await fetch(file);
+        // Revalidate HTML partials so updated sections never stay stuck in browser fetch cache
+        const response = await fetch(file, { cache: 'no-cache' });
         if (!response.ok) throw new Error('Failed to load content');
         const html = await response.text();
         bodyEl.innerHTML = html;
@@ -759,7 +753,8 @@ function initContactForm() {
         e.preventDefault();
         // Collect structured inquiry fields from form
         const name = (form.querySelector('#contact-name')?.value || '').trim();
-        const email = (form.querySelector('#contact-email')?.value || '').trim();
+        // Match renamed email input id in contact.html (prevents duplicate id with contact info span)
+        const email = (form.querySelector('#contact-email-input')?.value || '').trim();
         const typeEl = form.querySelector('#contact-type');
         const eventType = typeEl && typeEl.selectedIndex > 0 ? typeEl.options[typeEl.selectedIndex].text : '-';
         const eventDate = form.querySelector('#contact-date')?.value || '-';

@@ -10,14 +10,13 @@ const CONFIG = {
         short_description: "Katering Premium & Manajemen Layanan Makanan"
     },
     contact: {
-        address: "Jl. Katering No. 123, Jakarta",
-        phone: "+62 812 3456 7890",
-        phone_display: "(021) 123-4567", // For footer/contact page display if different
-        email: "info@nurrizqimandiri.com",
-        whatsapp: "999999999", // Number only for link
-        email_target: "info@nurrizqimandiri.com", // For form submission
-        // Google Maps embed URL for Jakarta Timur service area (replace with exact office pin)
-        maps_embed_url: "https://www.google.com/maps?q=Jakarta+Timur,+DKI+Jakarta&output=embed",
+        // Real contact info extracted from official PT. Nur Rizqi Mandiri company profile PDF
+        phone: "+62 856 9569 7734",
+        phone_display: "0856 9569 7734 / 0858 1303 3198",
+        email: "nurrizqicatering@gmail.com",
+        whatsapp: "6285695697734", // Number only for wa.me link
+        email_target: "nurrizqicatering@gmail.com", // For form submission
+        instagram: "https://www.instagram.com/nurrizqi_catering/",
         // Printable/downloadable menu catalog page
         catalog_url: "catalog.html"
     },
@@ -33,16 +32,25 @@ const CONFIG = {
         saturday: "Sab: 10:00 - 16:00"
     },
     certifications: [
-        // Replaced raw emojis with monochrome Font Awesome icons for refined corporate look
-        { id: "halal", title: "Halal MUI", number: "No. 123456789", issuer: "MUI Indonesia", icon: "fas fa-certificate", badge: "Kualitas", validUntil: "Aktif & Terverifikasi", details: "Seluruh bahan baku, proses pengolahan, dan penyajian memenuhi standar kehalalan LPPOM MUI." },
-        { id: "hygiene", title: "Laik Hygiene", number: "Dinkes DKI Jakarta", issuer: "Kemenkes RI", icon: "fas fa-shield-alt", badge: "Keamanan", validUntil: "Aktif & Terverifikasi", details: "Fasilitas dapur dan sanitasi lulus inspeksi berkala Dinas Kesehatan DKI Jakarta." },
-        { id: "apji", title: "Anggota APJI", number: "Asosiasi Jasa Boga", issuer: "APJI Pusat", icon: "fas fa-award", badge: "Profesional", validUntil: "Aktif & Terverifikasi", details: "Anggota resmi Asosiasi Pengusaha Jasa Boga Indonesia dengan standar layanan profesional." }
+        // Real certificate numbers verified from COMPRO PT. NUR RIZQI MANDIRI.pdf
+        { id: "halal", title: "Sertifikat Halal BPJPH", number: "ID31110000248710322", issuer: "BPJPH / MUI Indonesia", icon: "fas fa-certificate", badge: "Halal", validUntil: "Aktif & Terverifikasi", details: "114 produk terdaftar resmi berdasarkan Lampiran Ketetapan Halal MUI No. KH-131/NRM-MUI/XII/2023." },
+        { id: "hygiene", title: "Laik Higiene Sanitasi (SLHS)", number: "PB-UMKU: 912040516138100000002", issuer: "OSS RI / Kemenkes RI", icon: "fas fa-shield-alt", badge: "Keamanan", validUntil: "Berlaku 3 Tahun", details: "Sertifikat Laik Higiene Sanitasi (SLHS) Jasa Boga Golongan B yang diterbitkan melalui sistem perizinan OSS RI." },
+        { id: "penjamah", title: "Higiene & Penjamah Pangan", number: "Tim Dapur Tersertifikasi", issuer: "Dinas Kesehatan", icon: "fas fa-award", badge: "Profesional", validUntil: "Aktif & Terverifikasi", details: "Tenaga dapur dan penanggung jawab dilengkapi pelatihan Higiene Sanitasi Makanan dan sertifikasi Penjamah Pangan." },
+        // Safe public legal entity info without exposing private NIK, bank, or address data
+        { id: "legalitas", title: "Badan Hukum PT", number: "KBLI 56210", issuer: "Kemenkumham & OSS RI", icon: "fas fa-building", badge: "Legal", validUntil: "Berdiri Des 2023", details: "Berbadan hukum Perseroan Terbatas resmi (PT. Nur Rizqi Mandiri) dengan bidang usaha utama Jasa Boga untuk Event Tertentu (Event Catering) dan berstatus Non-PKP." }
     ],
     trusted_by: [
-        { name: "Indofood", url: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Indofood_logo-id.svg" },
-        { name: "TPK Koja", url: "https://www.tpkkoja.co.id/wp-content/uploads/2023/02/TPK-KOJA.png" },
-        { name: "Metro TV", url: "https://upload.wikimedia.org/wikipedia/commons/f/f9/Metro_%28MetroTV%29_2023_logo.png" },
-        { name: "Astronacci", url: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Logo_Astronacci_Intenational.png" },
+        // Local SVG/WebP logos for verified clients & institutional experience (no external hotlinks)
+        { name: "Astronacci", url: "assets/img/clients/astronacci.webp" },
+        { name: "Masjid Istiqlal", url: "assets/img/clients/istiqlal.webp" },
+        { name: "Kementerian Perdagangan RI", url: "assets/img/clients/kemendag.svg" },
+        { name: "Angkasa Pura (InJourney Airports)", url: "assets/img/clients/angkasa-pura.svg" },
+        { name: "Indofood", url: "assets/img/clients/indofood.svg" },
+        { name: "Astra Honda Motor", url: "assets/img/clients/ahm.svg" },
+        { name: "Daihatsu", url: "assets/img/clients/daihatsu.svg" },
+        { name: "Pelindo", url: "assets/img/clients/pelindo.svg" },
+        { name: "TPK Koja", url: "assets/img/clients/tpk-koja.webp" },
+        { name: "Metro TV", url: "assets/img/clients/metrotv.webp" }
     ],
     hero_slides: [
         // Local asset placed first so LCP hero image loads instantly without external CDN latency
@@ -71,9 +79,10 @@ const CONFIG = {
             { name: "Platinum Package", pricePerPax: 185000, minPax: 300, features: ["2 Appetizer", "2 Soup", "6 Main Course", "3 Dessert & Stall", "Premium Decoration"] }
         ],
         corporate: [
-            { name: "Coffee Break", pricePerPax: 45000, minPax: 50, features: ["2 Snack Choices", "Aromatic Coffee", "Tea Selection", "Minimal 50 Pax", "Durasi 2 Jam"] },
-            { name: "Lunch Box Premium", badge: "Popular", pricePerPax: 55000, minPax: 30, features: ["Nasi Putih/Daun Jeruk", "1 Protein Utama", "1 Sayuran", "1 Lauk Pendamping", "Buah Potong & Air"] },
-            { name: "Executive Buffet", pricePerPax: 120000, minPax: 50, features: ["Full Buffet Setup", "Appetizer to Dessert", "VIP Service", "Table Setup", "Free Flow Drink"] }
+            // Real official pricing from PT. Nur Rizqi Mandiri menu & SPH PDFs
+            { name: "Paket Harian / Nasi Box", pricePerPax: 25000, minPax: 30, features: ["Nasi Putih & Sayur", "1 Lauk Utama (Ayam/Ikan/Daging)", "1 Lauk Pendamping", "Sambal, Kerupuk & Buah", "5 Variasi Menu (Tersedia juga Rp 30K & 35K)"] },
+            { name: "Prasmanan Sederhana", badge: "Popular", pricePerPax: 50000, minPax: 50, features: ["Nasi Putih & Sayur Soup", "1 Lauk Utama (Teriyaki/Kakap/Lada Hitam)", "Sambal Goreng / Mie / Kentang Mustofa", "Sambal, Kerupuk & Buah", "Termasuk 3 Macam Snack"] },
+            { name: "Full-Day Executive Meeting", pricePerPax: 290000, minPax: 30, features: ["Appetizer & Asparagus Soup", "Main Course Lengkap (Western & Nusantara)", "Dessert, Sliced Fruit & Beverage", "Termasuk 2x Coffee Break & Snack", "Referensi SPH Korporat Resmi"] }
         ],
         social: [
             { name: "Kids Birthday", pricePerPax: 65000, minPax: 30, features: ["Kids Friendly Menu", "Mini Burgers/Pasta", "Chocolate Fountain", "Fruit Satay", "Cute Presentation"] },
@@ -86,7 +95,10 @@ const CONFIG = {
         { title: "Organic Green Bowls", desc: "Sayuran segar dari kebun dengan vinaigrette khas kami.", image: "assets/img/stock/1546069901-ba9599a7e63c-800.webp" },
         { title: "Tata Letak Prasmanan Elegan", desc: "Setup yang indah untuk acara pernikahan outdoor.", image: "assets/img/hero/hero_carousel_1_premium_buffet.webp" },
         { title: "Artisan Desserts", desc: "Mousse dan kue kering buatan tangan yang memanjakan lidah.", image: "assets/img/stock/1563805042-7684c019e1cb-800.webp" },
-        { title: "Suasana Acara", desc: "Kami menciptakan pengalaman bersantap yang tak terlupakan.", image: "assets/img/stock/1555244162-803834f70033-800.webp" }
+        { title: "Suasana Acara", desc: "Kami menciptakan pengalaman bersantap yang tak terlupakan.", image: "assets/img/stock/1555244162-803834f70033-800.webp" },
+        // Real wedding decoration photos extracted from official NR Wedding Package brochure
+        { title: "Dekorasi Pelaminan Adat", desc: "Tata panggung ukir klasik untuk resepsi pernikahan.", image: "assets/img/company/pelaminan-adat.webp" },
+        { title: "Dekorasi Pelaminan Modern", desc: "Konsep panggung modern dengan rangkaian bunga segar.", image: "assets/img/company/pelaminan-modern.webp" }
     ],
     moments_images: [
         // Replaced fragile third-party hotlinks (gstatic, imgur, storemantap, foodunpacked) with local + WebP Unsplash URLs
@@ -96,6 +108,15 @@ const CONFIG = {
         { url: "assets/img/stock/1470256699805-a29e1b58598a-1000.webp", class: "wide" },
         { url: "assets/img/stock/1563805042-7684c019e1cb-800.webp", class: "" },
         { url: "assets/img/hero/hero_carousel_2_chef_plating.webp", class: "tall" },
+        // Include authentic kitchen, chiller, and delivery fleet photos converted to WebP
+        { url: "assets/img/company/dapur-produksi.webp", class: "" },
+        { url: "assets/img/company/chiller-penyimpanan.webp", class: "" },
+        { url: "assets/img/company/armada-pengiriman.webp", class: "wide" },
+        // Real wedding decoration photos extracted from official NR Wedding Package brochure
+        { url: "assets/img/company/pelaminan-adat.webp", class: "wide" },
+        { url: "assets/img/company/pelaminan-klasik.webp", class: "" },
+        { url: "assets/img/company/pelaminan-modern.webp", class: "" },
+        { url: "assets/img/company/pelaminan-floral.webp", class: "wide" },
         { url: "assets/img/stock/1519741497674-611481863552-1000.webp", class: "big" },
         { url: "assets/img/hero/hero_carousel_3_corporate_lunch_box.webp", class: "wide" },
         { url: "assets/img/stock/1606787366850-de6330128bfc-800.webp", class: "" },
@@ -143,32 +164,34 @@ const CONFIG = {
         }
     ],
     history: [
-        {
-            year: "2010",
-            title: "Awal Mula",
-            desc: "Berdiri sebagai unit katering rumahan yang berdedikasi menghadirkan cita rasa masakan rumah yang otentik kepada tetangga dan kolega."
-        },
-        {
-            year: "2014",
-            title: "Ekspansi & Sertifikasi",
-            desc: "Mulai melayani acara pernikahan skala besar dan berhasil memperoleh sertifikasi Halal pertama dari MUI."
-        },
-        {
-            year: "2018",
-            title: "Inovasi Dapur Modern",
-            desc: "Membangun fasilitas dapur industri yang memenuhi standar kesehatan internasional untuk mendukung katering korporat."
-        },
+        // Verified company milestones from PT. Nur Rizqi Mandiri company profile PDF
         {
             year: "2023",
-            title: "Mitra Terpercaya",
-            desc: "Dipercaya menjadi partner katering resmi di berbagai acara kenegaraan dan perusahaan multinasional terkemuka."
+            title: "Pendirian & Sertifikasi Halal",
+            desc: "PT. Nur Rizqi Mandiri resmi beroperasi sejak Desember 2023 dan mengantongi Ketetapan Halal MUI (KH-131/NRM-MUI/XII/2023) untuk 114 produk olahan."
+        },
+        {
+            year: "2024",
+            title: "Standar Higiene & Ekspansi Menu",
+            desc: "Memperkuat fasilitas dapur produksi dengan standar SLHS Jasa Boga Golongan B serta memperluas paket nasi box, prasmanan, dan acara keluarga."
+        },
+        {
+            year: "2025",
+            title: "Kemitraan Korporat & Atlet",
+            desc: "Dipercaya menangani katering harian Astronacci (500 porsi/hari) dan Asrama Timnas Nanzaby Family FC (300 porsi/hari untuk sarapan, siang, dan malam)."
+        },
+        {
+            year: "2026",
+            title: "Digitalisasi Layanan",
+            desc: "Terus meningkatkan kapasitas produksi 200–1.000 porsi/hari dengan armada pengiriman sendiri serta kemudahan pemesanan melalui katalog digital."
         }
     ],
     stats: [
-        { id: "years", number: "14+", label: "Tahun Pengalaman" },
-        { id: "events", number: "1.200+", label: "Event Terselenggara" },
-        { id: "guests", number: "150K+", label: "Tamu Terlayani" },
-        { id: "satisfaction", number: "98%", label: "Kepuasan Klien" }
+        // Verified operational metrics from company profile PDF
+        { id: "years", number: "200–1.000", label: "Kapasitas Porsi/Hari" },
+        { id: "events", number: "114", label: "Menu Tersertifikasi Halal" },
+        { id: "guests", number: "800+", label: "Porsi Harian Klien Tetap" },
+        { id: "satisfaction", number: "100%", label: "Standar Higiene SLHS" }
     ],
     process: [
         { icon: "fas fa-comments", number: "1", title: "Konsultasi", desc: "Diskusi gratis mengenai kebutuhan, tanggal, dan anggaran acara Anda." },
